@@ -1,0 +1,126 @@
+2025-10-27 10:59:24,603 [INFO] Bonjour! - cb_bsdl_check
+2025-10-27 10:59:24,604 [INFO] cb_bdsl_parser Version: 0.5.4.dev63
+2025-10-27 10:59:24,604 [INFO] Sys Platform: linux
+2025-10-27 10:59:24,604 [INFO] Python Version: 3.12.3 (main, Aug 14 2025, 17:47:21) [GCC 13.3.0]
+2025-10-27 10:59:24,604 [INFO] Command line arguments: Namespace(bsdl_file=None, folder='./bsdl_file_db/stm32u5_bsdl/', log=True)
+2025-10-27 10:59:24,604 [INFO] Starting to process BSDL files in folder: ./bsdl_file_db/stm32u5_bsdl/
+2025-10-27 10:59:24,604 [INFO] Found 49 BSDL files in ./bsdl_file_db/stm32u5_bsdl/
+2025-10-27 10:59:24,604 [INFO] ------------------------------------------------------------------------------------------------------------
+2025-10-27 10:59:24,604 [INFO] Processing file: ./bsdl_file_db/stm32u5_bsdl/CortexMx.bsd
+2025-10-27 10:59:24,621 [INFO]    Entity name check: PASS
+2025-10-27 10:59:24,621 [INFO]    BSR length check: PASS
+2025-10-27 10:59:24,621 [INFO]    Ports and pin map length check: PASS
+2025-10-27 10:59:24,621 [INFO]    Port to pin mapping check: PASS
+2025-10-27 10:59:24,622 [INFO]    Pin to port mapping check: PASS
+2025-10-27 10:59:24,622 [INFO]    BSR to ports mapping check: PASS
+2025-10-27 10:59:24,622 [WARNING]   Pin count check: SKIPPED (Physical pin map NONE skipped)
+2025-10-27 10:59:24,622 [WARNING]   Missing pins check: SKIPPED (Physical pin map NONE skipped)
+2025-10-27 10:59:24,622 [WARNING]   Extra pins check: SKIPPED (Physical pin map NONE skipped)
+2025-10-27 10:59:24,622 [WARNING]   Double assigned pins check: SKIPPED (Physical pin map NONE skipped)
+2025-10-27 10:59:24,622 [INFO]    PASS - All good with this file!
+2025-10-27 10:59:24,622 [INFO] ------------------------------------------------------------------------------------------------------------
+2025-10-27 10:59:24,622 [INFO] Processing file: ./bsdl_file_db/stm32u5_bsdl/STM32U535_U545_LQFP100.bsd
+2025-10-27 10:59:24,841 [INFO]    Entity name check: PASS
+2025-10-27 10:59:24,842 [INFO]    BSR length check: PASS
+2025-10-27 10:59:24,842 [INFO]    Ports and pin map length check: PASS
+2025-10-27 10:59:24,842 [INFO]    Port to pin mapping check: PASS
+2025-10-27 10:59:24,842 [INFO]    Pin to port mapping check: PASS
+2025-10-27 10:59:24,842 [INFO]    BSR to ports mapping check: PASS
+2025-10-27 10:59:24,842 [INFO]    Pin count check: PASS
+2025-10-27 10:59:24,842 [INFO]    Missing pins check: PASS
+2025-10-27 10:59:24,842 [INFO]    Extra pins check: PASS
+2025-10-27 10:59:24,842 [INFO]    Double assigned pins check: PASS
+2025-10-27 10:59:24,842 [INFO]    PASS - All good with this file!
+2025-10-27 10:59:24,842 [INFO] ------------------------------------------------------------------------------------------------------------
+2025-10-27 10:59:24,842 [INFO] Processing file: ./bsdl_file_db/stm32u5_bsdl/STM32U535_U545_LQFP100_SMPS.bsd
+2025-10-27 10:59:25,016 [INFO]    Entity name check: PASS
+2025-10-27 10:59:25,016 [INFO]    BSR length check: PASS
+2025-10-27 10:59:25,016 [INFO]    Ports and pin map length check: PASS
+2025-10-27 10:59:25,016 [INFO]    Port to pin mapping check: PASS
+2025-10-27 10:59:25,016 [INFO]    Pin to port mapping check: PASS
+2025-10-27 10:59:25,016 [INFO]    BSR to ports mapping check: PASS
+2025-10-27 10:59:25,016 [INFO]    Pin count check: PASS
+2025-10-27 10:59:25,016 [INFO]    Missing pins check: PASS
+2025-10-27 10:59:25,016 [INFO]    Extra pins check: PASS
+2025-10-27 10:59:25,016 [INFO]    Double assigned pins check: PASS
+2025-10-27 10:59:25,016 [INFO]    PASS - All good with this file!
+2025-10-27 10:59:25,016 [INFO] ------------------------------------------------------------------------------------------------------------
+2025-10-27 10:59:25,016 [INFO] Processing file: ./bsdl_file_db/stm32u5_bsdl/STM32U535_U545_LQFP48_UFQFPN48.bsd
+2025-10-27 10:59:25,302 [INFO]    Entity name check: PASS
+2025-10-27 10:59:25,302 [INFO]    BSR length check: PASS
+2025-10-27 10:59:25,302 [INFO]    Ports and pin map length check: PASS
+2025-10-27 10:59:25,302 [INFO]    Port to pin mapping check: PASS
+2025-10-27 10:59:25,302 [INFO]    Pin to port mapping check: PASS
+2025-10-27 10:59:25,302 [INFO]    BSR to ports mapping check: PASS
+2025-10-27 10:59:25,302 [INFO]    Pin count check: PASS
+2025-10-27 10:59:25,303 [INFO]    Missing pins check: PASS
+2025-10-27 10:59:25,303 [INFO]    Extra pins check: PASS
+2025-10-27 10:59:25,303 [INFO]    Double assigned pins check: PASS
+2025-10-27 10:59:25,303 [INFO]    PASS - All good with this file!
+2025-10-27 10:59:25,303 [INFO] ------------------------------------------------------------------------------------------------------------
+2025-10-27 10:59:25,303 [INFO] Processing file: ./bsdl_file_db/stm32u5_bsdl/STM32U535_U545_LQFP48_UFQFPN48_SMPS.bsd
+2025-10-27 10:59:25,456 [INFO]    Entity name check: PASS
+2025-10-27 10:59:25,456 [INFO]    BSR length check: PASS
+2025-10-27 10:59:25,456 [INFO]    Ports and pin map length check: PASS
+2025-10-27 10:59:25,457 [INFO]    Port to pin mapping check: PASS
+2025-10-27 10:59:25,457 [INFO]    Pin to port mapping check: PASS
+2025-10-27 10:59:25,457 [INFO]    BSR to ports mapping check: PASS
+2025-10-27 10:59:25,457 [INFO]    Pin count check: PASS
+2025-10-27 10:59:25,457 [INFO]    Missing pins check: PASS
+2025-10-27 10:59:25,457 [INFO]    Extra pins check: PASS
+2025-10-27 10:59:25,457 [INFO]    Double assigned pins check: PASS
+2025-10-27 10:59:25,457 [INFO]    PASS - All good with this file!
+2025-10-27 10:59:25,457 [INFO] ------------------------------------------------------------------------------------------------------------
+2025-10-27 10:59:25,457 [INFO] Processing file: ./bsdl_file_db/stm32u5_bsdl/STM32U535_U545_LQFP64.bsd
+2025-10-27 10:59:25,645 [INFO]    Entity name check: PASS
+2025-10-27 10:59:25,645 [INFO]    BSR length check: PASS
+2025-10-27 10:59:25,645 [INFO]    Ports and pin map length check: PASS
+2025-10-27 10:59:25,645 [INFO]    Port to pin mapping check: PASS
+2025-10-27 10:59:25,645 [INFO]    Pin to port mapping check: PASS
+2025-10-27 10:59:25,645 [INFO]    BSR to ports mapping check: PASS
+2025-10-27 10:59:25,645 [INFO]    Pin count check: PASS
+2025-10-27 10:59:25,645 [INFO]    Missing pins check: PASS
+2025-10-27 10:59:25,645 [INFO]    Extra pins check: PASS
+2025-10-27 10:59:25,645 [INFO]    Double assigned pins check: PASS
+2025-10-27 10:59:25,645 [INFO]    PASS - All good with this file!
+2025-10-27 10:59:25,645 [INFO] ------------------------------------------------------------------------------------------------------------
+2025-10-27 10:59:25,646 [INFO] Processing file: ./bsdl_file_db/stm32u5_bsdl/STM32U535_U545_LQFP64_SMPS.bsd
+2025-10-27 10:59:25,814 [INFO]    Entity name check: PASS
+2025-10-27 10:59:25,814 [INFO]    BSR length check: PASS
+2025-10-27 10:59:25,814 [INFO]    Ports and pin map length check: PASS
+2025-10-27 10:59:25,814 [INFO]    Port to pin mapping check: PASS
+2025-10-27 10:59:25,814 [INFO]    Pin to port mapping check: PASS
+2025-10-27 10:59:25,814 [INFO]    BSR to ports mapping check: PASS
+2025-10-27 10:59:25,815 [INFO]    Pin count check: PASS
+2025-10-27 10:59:25,815 [INFO]    Missing pins check: PASS
+2025-10-27 10:59:25,815 [INFO]    Extra pins check: PASS
+2025-10-27 10:59:25,815 [INFO]    Double assigned pins check: PASS
+2025-10-27 10:59:25,815 [INFO]    PASS - All good with this file!
+2025-10-27 10:59:25,815 [INFO] ------------------------------------------------------------------------------------------------------------
+2025-10-27 10:59:25,815 [INFO] Processing file: ./bsdl_file_db/stm32u5_bsdl/STM32U535_U545_UFBGA100.bsd
+2025-10-27 10:59:25,992 [INFO]    Entity name check: PASS
+2025-10-27 10:59:25,992 [INFO]    BSR length check: PASS
+2025-10-27 10:59:25,992 [INFO]    Ports and pin map length check: PASS
+2025-10-27 10:59:25,992 [INFO]    Port to pin mapping check: PASS
+2025-10-27 10:59:25,992 [INFO]    Pin to port mapping check: PASS
+2025-10-27 10:59:25,992 [INFO]    BSR to ports mapping check: PASS
+2025-10-27 10:59:25,992 [WARNING]   Pin count check: SKIPPED (Physical pin map UFBGA100_PACKAGE skipped)
+2025-10-27 10:59:25,992 [WARNING]   Missing pins check: SKIPPED (Physical pin map UFBGA100_PACKAGE skipped)
+2025-10-27 10:59:25,992 [WARNING]   Extra pins check: SKIPPED (Physical pin map UFBGA100_PACKAGE skipped)
+2025-10-27 10:59:25,992 [WARNING]   Double assigned pins check: SKIPPED (Physical pin map UFBGA100_PACKAGE skipped)
+2025-10-27 10:59:25,992 [INFO]    PASS - All good with this file!
+2025-10-27 10:59:25,992 [INFO] ------------------------------------------------------------------------------------------------------------
+2025-10-27 10:59:25,992 [INFO] Processing file: ./bsdl_file_db/stm32u5_bsdl/STM32U535_U545_UFBGA100_SMPS.bsd
+2025-10-27 10:59:26,169 [INFO]    Entity name check: PASS
+2025-10-27 10:59:26,169 [INFO]    BSR length check: PASS
+2025-10-27 10:59:26,169 [INFO]    Ports and pin map length check: PASS
+2025-10-27 10:59:26,169 [INFO]    Port to pin mapping check: PASS
+2025-10-27 10:59:26,169 [INFO]    Pin to port mapping check: PASS
+2025-10-27 10:59:26,169 [INFO]    BSR to ports mapping check: PASS
+2025-10-27 10:59:26,169 [WARNING]   Pin count check: SKIPPED (Physical pin map UFBGA100_SMPS_PACKAGE skipped)
+2025-10-27 10:59:26,169 [WARNING]   Missing pins check: SKIPPED (Physical pin map UFBGA100_SMPS_PACKAGE skipped)
+2025-10-27 10:59:26,169 [WARNING]   Extra pins check: SKIPPED (Physical pin map UFBGA100_SMPS_PACKAGE skipped)
+2025-10-27 10:59:26,169 [WARNING]   Double assigned pins check: SKIPPED (Physical pin map UFBGA100_SMPS_PACKAGE skipped)
+2025-10-27 10:59:26,169 [INFO]    PASS - All good with this file!
+2025-10-27 10:59:26,169 [INFO] ------------------------------------------------------------------------------------------------------------
+2025-10-27 10:59:26,169 [INFO] Processing file: ./bsdl_file_db/stm32u5_bsdl/STM32U535_U545_UFBGA64.bsd
