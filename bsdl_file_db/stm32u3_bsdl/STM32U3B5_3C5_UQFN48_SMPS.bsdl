@@ -1,10 +1,10 @@
--- ****************** (C) COPYRIGHT 2025 STMicroelectronics **************************
--- * File Name          : STM32U3B5_3C5_LQFP64_SMPS.bsd                              *
+-- ****************** (C) COPYRIGHT 2026 STMicroelectronics **************************
+-- * File Name          : STM32U3B5_3C5_UQFN48_SMPS.bsd                              *
 -- * Author             : STMicroelectronics www.st.com                              *
 -- * Version            : V1.0                                                       *
--- * Date               : 12-August-2025                                             *
+-- * Date               : 13-March-2026                                              *
 -- * Description        : Boundary Scan Description Language (BSDL) file for the     *
--- *                      STM32U3B5_3C5_LQFP64_SMPS Microcontrollers.                *
+-- *                      STM32U3B5_3C5_UQFN48_SMPS Microcontrollers.                *
 -- ***********************************************************************************
 -- * THE PRESENT SOFTWARE WHICH IS FOR GUIDANCE ONLY AIMS AT PROVIDING CUSTOMERS     *
 -- * WITH CODING INFORMATION REGARDING THEIR PRODUCTS IN ORDER FOR THEM TO SAVE TIME.*
@@ -16,9 +16,9 @@
 -- * This BSDL file has been syntaxed checked and validated by:                      *                                                                 
 -- * GOEPEL SyntaxChecker Version 3.1.2                                              *
 -- *********************************************************************************** 
- entity STM32U3B5_3C5_LQFP64_SMPS is					
+ entity STM32U3B5_3C5_UQFN48_SMPS is					
  -- This section identifies the default device package selected.
- generic (PHYSICAL_PIN_MAP: string:= "LQFP64_SMPS_PACKAGE");
+ generic (PHYSICAL_PIN_MAP: string:= "UQFN48_SMPS_PACKAGE");
  -- This section declares all the ports in the design.	 
    port ( 
       VBAT		: linkage bit;
@@ -27,10 +27,6 @@
       PC15		: inout bit;
       PH0		: inout bit;
       PH1		: inout bit;
-      PC0		: inout bit;
-      PC1		: inout bit;
-      PC2		: inout bit;
-      PC3		: inout bit;
       VSSA		: linkage bit;
       VDDA		: linkage bit;
       PA0		: inout bit;
@@ -43,35 +39,24 @@
       PA7		: inout bit;
       PB0		: inout bit;
       PB1		: inout bit;
-      PB2		: inout bit;
-      PB10		: inout bit;
       VLXSMPS		: linkage bit;
       VDDSMPS		: linkage bit;
       VSSSMPS		: linkage bit;
       PB13		: inout bit;
       PB14		: inout bit;
       PB15		: inout bit;
-      PC6		: inout bit;
-      PC7		: inout bit;
-      PC8		: inout bit;
-      PC9		: inout bit;
       PA8		: inout bit;
       PA9		: inout bit;
       PA10		: inout bit;
       PA11		: inout bit;
       PA12		: inout bit;
-      VDDUSB		: linkage bit;
-      PC10		: inout bit;
-      PC11		: inout bit;
-      PC12		: inout bit;
-      PD2		: inout bit;
       PB5		: inout bit;
       PB6		: inout bit;
       PB7		: inout bit;
       PH3		: inout bit;
       PB8		: inout bit;
       VDD11		: linkage bit_vector(0 to 1);
-      VSS		: linkage bit_vector(0 to 3);
+      VSS   	: linkage bit_vector(0 to 2);
       VDD		: linkage bit_vector(0 to 2);
       JTDI		: in    bit;				  
       JTMS		: in    bit;				  
@@ -85,72 +70,57 @@
 --------------------------------------------------------------------------------
     use STD_1149_1_2001.all;
 
-    attribute COMPONENT_CONFORMANCE of STM32U3B5_3C5_LQFP64_SMPS: entity is "STD_1149_1_2001";
+    attribute COMPONENT_CONFORMANCE of STM32U3B5_3C5_UQFN48_SMPS: entity is "STD_1149_1_2001";
 
-    attribute PIN_MAP of STM32U3B5_3C5_LQFP64_SMPS : entity is PHYSICAL_PIN_MAP;
+    attribute PIN_MAP of STM32U3B5_3C5_UQFN48_SMPS : entity is PHYSICAL_PIN_MAP;
 
 -- This section specifies the pin map for each port. This information is extracted from the
 -- port-to-pin map file that was read in using the "read_pin_map" command.
 
-    constant LQFP64_SMPS_PACKAGE: PIN_MAP_STRING :=   
+    constant UQFN48_SMPS_PACKAGE: PIN_MAP_STRING :=   
       "VBAT : 1  ," & 
       "PC13 : 2  ," & 
       "PC14 : 3  ," & 
-      "PC15 : 4  ," &
+      "PC15 : 4  ," & 
       "PH0 : 5  ," & 
       "PH1 : 6  ," & 
       "NRST : 7  ," & 
-      "PC0 : 8  ," & 
-      "PC1 : 9  ," & 
-      "PC2 : 10  ," & 
-      "PC3 : 11  ," & 
-      "VSSA : 12  ," & 
-      "VDDA : 13  ," & 
-      "PA0 : 14  ," & 
-      "PA1 : 15  ," & 
-      "PA2 : 16  ," & 
-      "PA3 : 17  ," & 
-      "PA4 : 20  ," & 
-      "PA5 : 21  ," & 
-      "PA6 : 22  ," & 
-      "PA7 : 23  ," & 
-      "PB0 : 24  ," & 
-      "PB1 : 25  ," & 
-      "PB2 : 26  ," & 
-      "PB10 : 27  ," & 
-      "VLXSMPS : 28  ," & 
-      "VDDSMPS : 29  ," & 
-      "VSSSMPS : 30  ," & 
-      "PB13 : 34  ," & 
-      "PB14 : 35  ," & 
-      "PB15 : 36  ," & 
-      "PC6 : 37  ," & 
-      "PC7 : 38  ," & 
-      "PC8 : 39  ," & 
-      "PC9 : 40  ," & 
-      "PA8 : 41  ," & 
-      "PA9 : 42  ," & 
-      "PA10 : 43  ," & 
-      "PA11 : 44  ," & 
-      "PA12 : 45  ," & 
-      "JTMS : 46  ," & 
-      "VDDUSB : 48  ," & 
-      "JTCK : 49  ," & 
-      "JTDI : 50  ," & 
-      "PC10 : 51  ," & 
-      "PC11 : 52  ," & 
-      "PC12 : 53  ," & 
-      "PD2 : 54  ," & 
-      "JTDO : 55  ," & 
-      "JTRST : 56  ," & 
-      "PB5 : 57  ," & 
-      "PB6 : 58  ," & 
-      "PB7 : 59  ," & 
-      "PH3 : 60  ," & 
-      "PB8 : 61  ," & 
-      "VDD11 : (31, 62)  ," & 
-      "VSS : (18, 32, 47, 63)  ," & 
-      "VDD : (19, 33, 64) ";
+      "VSSA : 8  ," & 
+      "VDDA : 9  ," & 
+      "PA0 : 10  ," & 
+      "PA1 : 11  ," & 
+      "PA2 : 12  ," & 
+      "PA3 : 13  ," & 
+      "PA4 : 14  ," & 
+      "PA5 : 15  ," & 
+      "PA6 : 16  ," & 
+      "PA7 : 17  ," & 
+      "PB0 : 18  ," & 
+      "PB1 : 19  ," & 
+      "VLXSMPS : 20  ," & 
+      "VDDSMPS : 21  ," & 
+      "VSSSMPS : 22  ," & 
+      "PB13 : 26  ," & 
+      "PB14 : 27  ," & 
+      "PB15 : 28  ," & 
+      "PA8 : 29  ," & 
+      "PA9 : 30  ," & 
+      "PA10 : 31  ," & 
+      "PA11 : 32  ," & 
+      "PA12 : 33  ," & 
+      "JTMS : 34  ," & 
+      "JTCK : 37  ," & 
+      "JTDI : 38  ," & 
+      "JTDO : 39  ," & 
+      "JTRST : 40  ," & 
+      "PB5 : 41  ," & 
+      "PB6 : 42  ," & 
+      "PB7 : 43  ," & 
+      "PH3 : 44  ," & 
+      "PB8 : 45  ," & 
+      "VDD11 : (23, 46)  ," & 
+      "VSS : (24, 35, 47)  ," & 
+      "VDD : (25, 36, 48) ";
 
 
 -- This section specifies the TAP ports. For the TAP TCK port, the parameters in the brackets are:
@@ -168,17 +138,17 @@
 -- compliance to IEEE Std 1149.1
 
    
-   attribute COMPLIANCE_PATTERNS of STM32U3B5_3C5_LQFP64_SMPS: entity is 
+   attribute COMPLIANCE_PATTERNS of STM32U3B5_3C5_UQFN48_SMPS: entity is 
         "(NRST) (0)";
 
    
 -- Specifies the number of bits in the instruction register.
 
-   attribute INSTRUCTION_LENGTH of STM32U3B5_3C5_LQFP64_SMPS: entity is 5;
+   attribute INSTRUCTION_LENGTH of STM32U3B5_3C5_UQFN48_SMPS: entity is 5;
 
 -- Specifies the boundary-scan instructions implemented in the design and their opcodes.
    
-   attribute INSTRUCTION_OPCODE of STM32U3B5_3C5_LQFP64_SMPS: entity is 
+   attribute INSTRUCTION_OPCODE of STM32U3B5_3C5_UQFN48_SMPS: entity is 
      "BYPASS  (11111)," &
      "EXTEST  (00000)," &
      "SAMPLE  (00010)," &
@@ -189,12 +159,12 @@
 -- passes through the Capture-IR state. The standard mandates that the two LSBs must be "01". The 
 -- remaining bits are design specific.
    
-   attribute INSTRUCTION_CAPTURE of STM32U3B5_3C5_LQFP64_SMPS: entity is "XXX01";
+   attribute INSTRUCTION_CAPTURE of STM32U3B5_3C5_UQFN48_SMPS: entity is "XXX01";
 
 -- Specifies the bit pattern that is loaded into the DEVICE_ID register during the IDCODE 
 -- instruction when the TAP controller passes through the Capture-DR state.
    
-   attribute IDCODE_REGISTER of STM32U3B5_3C5_LQFP64_SMPS: entity is 
+   attribute IDCODE_REGISTER of STM32U3B5_3C5_UQFN48_SMPS: entity is 
      "XXXX" &              -- 4-bit version number
     "0110010000101010" &  -- 16-bit part number
      "00000100000" &       -- 11-bit identity of the manufacturer
@@ -203,14 +173,14 @@
  -- This section specifies the test data register placed between TDI and TDO for each implemented 
 -- instruction.
    
-  attribute REGISTER_ACCESS of STM32U3B5_3C5_LQFP64_SMPS: entity is 
+  attribute REGISTER_ACCESS of STM32U3B5_3C5_UQFN48_SMPS: entity is 
        "BYPASS    (BYPASS)," &
        "BOUNDARY  (EXTEST, SAMPLE, PRELOAD)," &
        "DEVICE_ID (IDCODE)";
 
 -- Specifies the length of the boundary scan register.
    
-   attribute BOUNDARY_LENGTH of STM32U3B5_3C5_LQFP64_SMPS: entity is 330;
+   attribute BOUNDARY_LENGTH of STM32U3B5_3C5_UQFN48_SMPS: entity is 330;
  
 -- The following list specifies the characteristics of each cell in the boundary scan register from 
 -- TDI to TDO. The following is a description of the label fields:
@@ -227,7 +197,7 @@
 --                enable for the corresponding port.
 --      rslt    : Resulting state. Shows the state of the driver when it is disabled.
    
-   attribute BOUNDARY_REGISTER of STM32U3B5_3C5_LQFP64_SMPS: entity is 
+   attribute BOUNDARY_REGISTER of STM32U3B5_3C5_UQFN48_SMPS: entity is 
 --     
 --    num	cell	port		function	safe  [ccell  disval  rslt]
 --     
@@ -296,18 +266,18 @@
       "269	(BC_1,	*,		CONTROL,	1)				," &
       "268	(BC_1,	PH1,		OUTPUT3,	X,	269,	1,	Z)	," &
       "267	(BC_4,	PH1,		INPUT,  	X)				," &
-      "266	(BC_1,	*,		CONTROL,	1)				," &
-      "265	(BC_1,	PC0,		OUTPUT3,	X,	266,	1,	Z)	," &
-      "264	(BC_4,	PC0,		INPUT,  	X)				," &
-      "263	(BC_1,	*,		CONTROL,	1)				," &
-      "262	(BC_1,	PC1,		OUTPUT3,	X,	263,	1,	Z)	," &
-      "261	(BC_4,	PC1,		INPUT,  	X)				," &
-      "260	(BC_1,	*,		CONTROL,	1)				," &
-      "259	(BC_1,	PC2,		OUTPUT3,	X,	260,	1,	Z)	," &
-      "258	(BC_4,	PC2,		INPUT,  	X)				," &
-      "257	(BC_1,	*,		CONTROL,	1)				," &
-      "256	(BC_1,	PC3,		OUTPUT3,	X,	257,	1,	Z)	," &
-      "255	(BC_4,	PC3,		INPUT,  	X)				," &
+      "266	(BC_1,	*,		internal,	0)				," &
+      "265	(BC_1,	*,		internal,	0)				," &
+      "264	(BC_1,	*,		internal,	0)				," &
+      "263	(BC_1,	*,		internal,	0)				," &
+      "262	(BC_1,	*,		internal,	0)				," &
+      "261	(BC_1,	*,		internal,	0)				," &
+      "260	(BC_1,	*,		internal,	0)				," &
+      "259	(BC_1,	*,		internal,	0)				," &
+      "258	(BC_1,	*,		internal,	0)				," &
+      "257	(BC_1,	*,		internal,	0)				," &
+      "256	(BC_1,	*,		internal,	0)				," &
+      "255	(BC_1,	*,		internal,	0)				," &
       "254	(BC_1,	*,		CONTROL,	1)				," &
       "253	(BC_1,	PA0,		OUTPUT3,	X,	254,	1,	Z)	," &
       "252	(BC_4,	PA0,		INPUT,  	X)				," &
@@ -344,9 +314,9 @@
       "221	(BC_1,	*,		CONTROL,	1)				," &
       "220	(BC_1,	PB1,		OUTPUT3,	X,	221,	1,	Z)	," &
       "219	(BC_4,	PB1,		INPUT,  	X)				," &
-      "218	(BC_1,	*,		CONTROL,	1)				," &
-      "217	(BC_1,	PB2,		OUTPUT3,	X,	218,	1,	Z)	," &
-      "216	(BC_4,	PB2,		INPUT,  	X)				," &
+      "218	(BC_1,	*,		internal,	0)				," &
+      "217	(BC_1,	*,		internal,	0)				," &
+      "216	(BC_1,	*,		internal,	0)				," &
       "215	(BC_1,	*,		internal,	0)				," &
       "214	(BC_1,	*,		internal,	0)				," &
       "213	(BC_1,	*,		internal,	0)				," &
@@ -395,9 +365,9 @@
       "170	(BC_1,	*,		internal,	0)				," &
       "169	(BC_1,	*,		internal,	0)				," &
       "168	(BC_1,	*,		internal,	0)				," &
-      "167	(BC_1,	*,		CONTROL,	1)				," &
-      "166	(BC_1,	PB10,		OUTPUT3,	X,	167,	1,	Z)	," &
-      "165	(BC_4,	PB10,		INPUT,  	X)				," &
+      "167	(BC_1,	*,		internal,	0)				," &
+      "166	(BC_1,	*,		internal,	0)				," &
+      "165	(BC_1,	*,		internal,	0)				," &
       "164	(BC_1,	*,		internal,	0)				," &
       "163	(BC_1,	*,		internal,	0)				," &
       "162	(BC_1,	*,		internal,	0)				," &
@@ -458,18 +428,18 @@
       "107	(BC_1,	*,		internal,	0)				," &
       "106	(BC_1,	*,		internal,	0)				," &
       "105	(BC_1,	*,		internal,	0)				," &
-      "104	(BC_1,	*,		CONTROL,	1)				," &
-      "103	(BC_1,	PC6,		OUTPUT3,	X,	104,	1,	Z)	," &
-      "102	(BC_4,	PC6,		INPUT,  	X)				," &
-      "101	(BC_1,	*,		CONTROL,	1)				," &
-      "100	(BC_1,	PC7,		OUTPUT3,	X,	101,	1,	Z)	," &
-      "99	(BC_4,	PC7,		INPUT,  	X)				," &
-      "98	(BC_1,	*,		CONTROL,	1)				," &
-      "97	(BC_1,	PC8,		OUTPUT3,	X,	98,	1,	Z)	," &
-      "96	(BC_4,	PC8,		INPUT,  	X)				," &
-      "95	(BC_1,	*,		CONTROL,	1)				," &
-      "94	(BC_1,	PC9,		OUTPUT3,	X,	95,	1,	Z)	," &
-      "93	(BC_4,	PC9,		INPUT,  	X)				," &
+      "104	(BC_1,	*,		internal,	0)				," &
+      "103	(BC_1,	*,		internal,	0)				," &
+      "102	(BC_1,	*,		internal,	0)				," &
+      "101	(BC_1,	*,		internal,	0)				," &
+      "100	(BC_1,	*,		internal,	0)				," &
+      "99	(BC_1,	*,		internal,	0)				," &
+      "98	(BC_1,	*,		internal,	0)				," &
+      "97	(BC_1,	*,		internal,	0)				," &
+      "96	(BC_1,	*,		internal,	0)				," &
+      "95	(BC_1,	*,		internal,	0)				," &
+      "94	(BC_1,	*,		internal,	0)				," &
+      "93	(BC_1,	*,		internal,	0)				," &
       "92	(BC_1,	*,		CONTROL,	1)				," &
       "91	(BC_1,	PA8,		OUTPUT3,	X,	92,	1,	Z)	," &
       "90	(BC_4,	PA8,		INPUT,  	X)				," &
@@ -485,24 +455,24 @@
       "80	(BC_1,	*,		CONTROL,	1)				," &
       "79	(BC_1,	PA12,		OUTPUT3,	X,	80,	1,	Z)	," &
       "78	(BC_4,	PA12,		INPUT,  	X)				," &
-      "77	(BC_1,	*,		CONTROL,	1)				," &
-      "76	(BC_1,	PC10,		OUTPUT3,	X,	77,	1,	Z)	," &
-      "75	(BC_4,	PC10,		INPUT,  	X)				," &
-      "74	(BC_1,	*,		CONTROL,	1)				," &
-      "73	(BC_1,	PC11,		OUTPUT3,	X,	74,	1,	Z)	," &
-      "72	(BC_4,	PC11,		INPUT,  	X)				," &
-      "71	(BC_1,	*,		CONTROL,	1)				," &
-      "70	(BC_1,	PC12,		OUTPUT3,	X,	71,	1,	Z)	," &
-      "69	(BC_4,	PC12,		INPUT,  	X)				," &
+      "77	(BC_1,	*,		internal,	0)				," &
+      "76	(BC_1,	*,		internal,	0)				," &
+      "75	(BC_1,	*,		internal,	0)				," &
+      "74	(BC_1,	*,		internal,	0)				," &
+      "73	(BC_1,	*,		internal,	0)				," &
+      "72	(BC_1,	*,		internal,	0)				," &
+      "71	(BC_1,	*,		internal,	0)				," &
+      "70	(BC_1,	*,		internal,	0)				," &
+      "69	(BC_1,	*,		internal,	0)				," &
       "68	(BC_1,	*,		internal,	0)				," &
       "67	(BC_1,	*,		internal,	0)				," &
       "66	(BC_1,	*,		internal,	0)				," &
       "65	(BC_1,	*,		internal,	0)				," &
       "64	(BC_1,	*,		internal,	0)				," &
       "63	(BC_1,	*,		internal,	0)				," &
-      "62	(BC_1,	*,		CONTROL,	1)				," &
-      "61	(BC_1,	PD2,		OUTPUT3,	X,	62,	1,	Z)	," &
-      "60	(BC_4,	PD2,		INPUT,  	X)				," &
+      "62	(BC_1,	*,		internal,	0)				," &
+      "61	(BC_1,	*,		internal,	0)				," &
+      "60	(BC_1,	*,		internal,	0)				," &
       "59	(BC_1,	*,		internal,	0)				," &
       "58	(BC_1,	*,		internal,	0)				," &
       "57	(BC_1,	*,		internal,	0)				," &
@@ -564,14 +534,14 @@
       "1	(BC_1,	*,		internal,	0)				," &
       "0	(BC_1,	*,		internal,	0)				 " ;
         									      
-    attribute DESIGN_WARNING of STM32U3B5_3C5_LQFP64_SMPS: entity is 				      
+    attribute DESIGN_WARNING of STM32U3B5_3C5_UQFN48_SMPS: entity is 				      
       "Device configuration can effect boundary scan behavior. " &		      
       "Keep the NRST pin low to ensure default boundary scan operation " &	      
       "as described in this file." ;
 
 					      
-end STM32U3B5_3C5_LQFP64_SMPS;
+end STM32U3B5_3C5_UQFN48_SMPS;
 
 									      
--- ******************* (C) COPYRIGHT 2025 STMicroelectronics *****END OF FILE********
+-- ******************* (C) COPYRIGHT 2026 STMicroelectronics *****END OF FILE********
 

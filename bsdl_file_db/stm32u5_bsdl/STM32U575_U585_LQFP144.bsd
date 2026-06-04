@@ -1,8 +1,8 @@
--- ****************** (C) COPYRIGHT 2021 STMicroelectronics **************************
+-- ****************** (C) COPYRIGHT 2025 STMicroelectronics **************************
 -- * File Name          : STM32U575_U585_LQFP144.bsd                                 *
 -- * Author             : STMicroelectronics www.st.com                              *
 -- * Version            : V1.0                                                       *
--- * Date               : 02-July-2021                                               *
+-- * Date               : 24-October-2025                                            *
 -- * Description        : Boundary Scan Description Language (BSDL) file for the     *
 -- *                      STM32U575_U585_LQFP144 Microcontrollers.                   *
 -- ***********************************************************************************
@@ -141,7 +141,6 @@
             PH0        : inout   bit;
             PH1        : inout   bit;
             PH3        : inout   bit;
-            V11        : linkage bit_vector(0 to 1);
             VBAT       : linkage bit;
             VDD        : linkage bit_vector(0 to 8);
             VDDA       : linkage bit;

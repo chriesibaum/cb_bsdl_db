@@ -1,10 +1,10 @@
--- ****************** (C) COPYRIGHT 2025 STMicroelectronics **************************
--- * File Name          : STM32U3B5_3C5_LQFP100.bsd                                  *
+-- ****************** (C) COPYRIGHT 2026 STMicroelectronics **************************
+-- * File Name          : STM32U3B5_3C5_LQFP100_SMPS.bsd                             *
 -- * Author             : STMicroelectronics www.st.com                              *
 -- * Version            : V1.0                                                       *
--- * Date               : 12-August-2025                                             *
+-- * Date               : 13-March-2026                                              *
 -- * Description        : Boundary Scan Description Language (BSDL) file for the     *
--- *                      STM32U3B5_3C5_LQFP100 Microcontrollers.                    *
+-- *                      STM32U3B5_3C5_LQFP100_SMPS Microcontrollers.               *
 -- ***********************************************************************************
 -- * THE PRESENT SOFTWARE WHICH IS FOR GUIDANCE ONLY AIMS AT PROVIDING CUSTOMERS     *
 -- * WITH CODING INFORMATION REGARDING THEIR PRODUCTS IN ORDER FOR THEM TO SAVE TIME.*
@@ -16,9 +16,9 @@
 -- * This BSDL file has been syntaxed checked and validated by:                      *                                                                 
 -- * GOEPEL SyntaxChecker Version 3.1.2                                              *
 -- *********************************************************************************** 
- entity STM32U3B5_3C5_LQFP100 is					
+ entity STM32U3B5_3C5_LQFP100_SMPS is					
  -- This section identifies the default device package selected.
- generic (PHYSICAL_PIN_MAP: string:= "LQFP100_PACKAGE");
+ generic (PHYSICAL_PIN_MAP: string:= "LQFP100_SMPS_PACKAGE");
  -- This section declares all the ports in the design.	 
    port ( 
       PE2		: inout bit;
@@ -37,8 +37,7 @@
       PC2		: inout bit;
       PC3		: inout bit;
       VSSA		: linkage bit;
-      VREFM	    : linkage bit;
-      VREFP		: linkage bit;
+      VREF		: linkage bit;
       VDDA		: linkage bit;
       PA0		: inout bit;
       PA1		: inout bit;
@@ -48,8 +47,6 @@
       PA5		: inout bit;
       PA6		: inout bit;
       PA7		: inout bit;
-      PC4		: inout bit;
-      PC5		: inout bit;
       PB0		: inout bit;
       PB1		: inout bit;
       PB2		: inout bit;
@@ -63,11 +60,10 @@
       PE14		: inout bit;
       PE15		: inout bit;
       PB10		: inout bit;
+      PB11		: inout bit;
       VLXSMPS		: linkage bit;
       VDDSMPS		: linkage bit;
       VSSSMPS		: linkage bit;
-      VCAP		: linkage bit;
-      PB12		: inout bit;
       PB13		: inout bit;
       PB14		: inout bit;
       PB15		: inout bit;
@@ -88,7 +84,7 @@
       PA10		: inout bit;
       PA11		: inout bit;
       PA12		: inout bit;
-      VDDUSB    : linkage bit;
+      VDDUSB		: linkage bit;
       PC10		: inout bit;
       PC11		: inout bit;
       PC12		: inout bit;
@@ -107,8 +103,8 @@
       PB8		: inout bit;
       PB9		: inout bit;
       PE0		: inout bit;
-      PE1		: inout bit;
-      VSS		: linkage bit_vector(0 to 4);
+      VDD11		: linkage bit_vector(0 to 1);
+      VSS    	: linkage bit_vector(0 to 4);
       VDD		: linkage bit_vector(0 to 4);
       JTDI		: in    bit;				  
       JTMS		: in    bit;				  
@@ -122,14 +118,14 @@
 --------------------------------------------------------------------------------
     use STD_1149_1_2001.all;
 
-    attribute COMPONENT_CONFORMANCE of STM32U3B5_3C5_LQFP100: entity is "STD_1149_1_2001";
+    attribute COMPONENT_CONFORMANCE of STM32U3B5_3C5_LQFP100_SMPS: entity is "STD_1149_1_2001";
 
-    attribute PIN_MAP of STM32U3B5_3C5_LQFP100 : entity is PHYSICAL_PIN_MAP;
+    attribute PIN_MAP of STM32U3B5_3C5_LQFP100_SMPS : entity is PHYSICAL_PIN_MAP;
 
 -- This section specifies the pin map for each port. This information is extracted from the
 -- port-to-pin map file that was read in using the "read_pin_map" command.
 
-    constant LQFP100_PACKAGE: PIN_MAP_STRING :=   
+    constant LQFP100_SMPS_PACKAGE: PIN_MAP_STRING :=   
       "PE2 : 1  ," & 
       "PE3 : 2  ," & 
       "PE4 : 3  ," & 
@@ -147,34 +143,33 @@
       "PC2 : 17  ," & 
       "PC3 : 18  ," & 
       "VSSA : 19  ," & 
-      "VREFM : 20  ," & 
-      "VREFP : 21  ," & 
-      "VDDA : 22  ," & 
-      "PA0 : 23  ," & 
-      "PA1 : 24  ," & 
-      "PA2 : 25  ," & 
-      "PA3 : 26  ," & 
-      "PA4 : 29  ," & 
-      "PA5 : 30  ," & 
-      "PA6 : 31  ," & 
-      "PA7 : 32  ," & 
-      "PC4 : 33  ," & 
-      "PC5 : 34  ," & 
-      "PB0 : 35  ," & 
-      "PB1 : 36  ," & 
-      "PB2 : 37  ," & 
-      "PE7 : 38  ," & 
-      "PE8 : 39  ," & 
-      "PE9 : 40  ," & 
-      "PE10 : 41  ," & 
-      "PE11 : 42  ," & 
-      "PE12 : 43  ," & 
-      "PE13 : 44  ," & 
-      "PE14 : 45  ," & 
-      "PE15 : 46  ," & 
-      "PB10 : 47  ," & 
-      "VCAP : 48  ," & 
-      "PB12 : 51  ," & 
+      "VREF : 20  ," & 
+      "VDDA : 21  ," & 
+      "PA0 : 22  ," & 
+      "PA1 : 23  ," & 
+      "PA2 : 24  ," & 
+      "PA3 : 25  ," & 
+      "PA4 : 28  ," & 
+      "PA5 : 29  ," & 
+      "PA6 : 30  ," & 
+      "PA7 : 31  ," & 
+      "PB0 : 32  ," & 
+      "PB1 : 33  ," & 
+      "PB2 : 34  ," & 
+      "PE7 : 35  ," & 
+      "PE8 : 36  ," & 
+      "PE9 : 37  ," & 
+      "PE10 : 38  ," & 
+      "PE11 : 39  ," & 
+      "PE12 : 40  ," & 
+      "PE13 : 41  ," & 
+      "PE14 : 42  ," & 
+      "PE15 : 43  ," & 
+      "PB10 : 44  ," & 
+      "PB11 : 45  ," & 
+      "VLXSMPS : 46  ," & 
+      "VDDSMPS : 47  ," & 
+      "VSSSMPS : 48  ," & 
       "PB13 : 52  ," & 
       "PB14 : 53  ," & 
       "PB15 : 54  ," & 
@@ -185,7 +180,7 @@
       "PD12 : 59  ," & 
       "PD13 : 60  ," & 
       "PD14 : 61  ," & 
-      "PD15 : 62  ," & 
+      "PD15 : 62  ," &  
       "PC6 : 63  ," & 
       "PC7 : 64  ," & 
       "PC8 : 65  ," & 
@@ -219,9 +214,9 @@
       "PB8 : 95  ," & 
       "PB9 : 96  ," & 
       "PE0 : 97  ," & 
-      "PE1 : 98  ," & 
-      "VSS : (10, 27, 49, 74, 99)  ," & 
-      "VDD : (11, 28, 50, 75, 100) ";
+      "VDD11 : (49, 98)  ," & 
+      "VSS : (10, 26, 50, 74, 99)  ," & 
+      "VDD : (11, 27, 51, 75, 100) ";
 
 
 -- This section specifies the TAP ports. For the TAP TCK port, the parameters in the brackets are:
@@ -239,17 +234,17 @@
 -- compliance to IEEE Std 1149.1
 
    
-   attribute COMPLIANCE_PATTERNS of STM32U3B5_3C5_LQFP100: entity is 
+   attribute COMPLIANCE_PATTERNS of STM32U3B5_3C5_LQFP100_SMPS: entity is 
         "(NRST) (0)";
 
    
 -- Specifies the number of bits in the instruction register.
 
-   attribute INSTRUCTION_LENGTH of STM32U3B5_3C5_LQFP100: entity is 5;
+   attribute INSTRUCTION_LENGTH of STM32U3B5_3C5_LQFP100_SMPS: entity is 5;
 
 -- Specifies the boundary-scan instructions implemented in the design and their opcodes.
    
-   attribute INSTRUCTION_OPCODE of STM32U3B5_3C5_LQFP100: entity is 
+   attribute INSTRUCTION_OPCODE of STM32U3B5_3C5_LQFP100_SMPS: entity is 
      "BYPASS  (11111)," &
      "EXTEST  (00000)," &
      "SAMPLE  (00010)," &
@@ -260,12 +255,12 @@
 -- passes through the Capture-IR state. The standard mandates that the two LSBs must be "01". The 
 -- remaining bits are design specific.
    
-   attribute INSTRUCTION_CAPTURE of STM32U3B5_3C5_LQFP100: entity is "XXX01";
+   attribute INSTRUCTION_CAPTURE of STM32U3B5_3C5_LQFP100_SMPS: entity is "XXX01";
 
 -- Specifies the bit pattern that is loaded into the DEVICE_ID register during the IDCODE 
 -- instruction when the TAP controller passes through the Capture-DR state.
    
-   attribute IDCODE_REGISTER of STM32U3B5_3C5_LQFP100: entity is 
+   attribute IDCODE_REGISTER of STM32U3B5_3C5_LQFP100_SMPS: entity is 
      "XXXX" &              -- 4-bit version number
     "0110010000101010" &  -- 16-bit part number
      "00000100000" &       -- 11-bit identity of the manufacturer
@@ -274,14 +269,14 @@
  -- This section specifies the test data register placed between TDI and TDO for each implemented 
 -- instruction.
    
-  attribute REGISTER_ACCESS of STM32U3B5_3C5_LQFP100: entity is 
+  attribute REGISTER_ACCESS of STM32U3B5_3C5_LQFP100_SMPS: entity is 
        "BYPASS    (BYPASS)," &
        "BOUNDARY  (EXTEST, SAMPLE, PRELOAD)," &
        "DEVICE_ID (IDCODE)";
 
 -- Specifies the length of the boundary scan register.
    
-   attribute BOUNDARY_LENGTH of STM32U3B5_3C5_LQFP100: entity is 330;
+   attribute BOUNDARY_LENGTH of STM32U3B5_3C5_LQFP100_SMPS: entity is 330;
  
 -- The following list specifies the characteristics of each cell in the boundary scan register from 
 -- TDI to TDO. The following is a description of the label fields:
@@ -298,7 +293,7 @@
 --                enable for the corresponding port.
 --      rslt    : Resulting state. Shows the state of the driver when it is disabled.
    
-   attribute BOUNDARY_REGISTER of STM32U3B5_3C5_LQFP100: entity is 
+   attribute BOUNDARY_REGISTER of STM32U3B5_3C5_LQFP100_SMPS: entity is 
 --     
 --    num	cell	port		function	safe  [ccell  disval  rslt]
 --     
@@ -403,12 +398,12 @@
       "233	(BC_1,	*,		CONTROL,	1)				," &
       "232	(BC_1,	PA7,		OUTPUT3,	X,	233,	1,	Z)	," &
       "231	(BC_4,	PA7,		INPUT,  	X)				," &
-      "230	(BC_1,	*,		CONTROL,	1)				," &
-      "229	(BC_1,	PC4,		OUTPUT3,	X,	230,	1,	Z)	," &
-      "228	(BC_4,	PC4,		INPUT,  	X)				," &
-      "227	(BC_1,	*,		CONTROL,	1)				," &
-      "226	(BC_1,	PC5,		OUTPUT3,	X,	227,	1,	Z)	," &
-      "225	(BC_4,	PC5,		INPUT,  	X)				," &
+      "230	(BC_1,	*,		internal,	0)				," &
+      "229	(BC_1,	*,		internal,	0)				," &
+      "228	(BC_1,	*,		internal,	0)				," &
+      "227	(BC_1,	*,		internal,	0)				," &
+      "226	(BC_1,	*,		internal,	0)				," &
+      "225	(BC_1,	*,		internal,	0)				," &
       "224	(BC_1,	*,		CONTROL,	1)				," &
       "223	(BC_1,	PB0,		OUTPUT3,	X,	224,	1,	Z)	," &
       "222	(BC_4,	PB0,		INPUT,  	X)				," &
@@ -469,12 +464,12 @@
       "167	(BC_1,	*,		CONTROL,	1)				," &
       "166	(BC_1,	PB10,		OUTPUT3,	X,	167,	1,	Z)	," &
       "165	(BC_4,	PB10,		INPUT,  	X)				," &
-      "164	(BC_1,	*,		internal,	0)				," &
-      "163	(BC_1,	*,		internal,	0)				," &
-      "162	(BC_1,	*,		internal,	0)				," &
-      "161	(BC_1,	*,		CONTROL,	1)				," &
-      "160	(BC_1,	PB12,		OUTPUT3,	X,	161,	1,	Z)	," &
-      "159	(BC_4,	PB12,		INPUT,  	X)				," &
+      "164	(BC_1,	*,		CONTROL,	1)				," &
+      "163	(BC_1,	PB11,		OUTPUT3,	X,	164,	1,	Z)	," &
+      "162	(BC_4,	PB11,		INPUT,  	X)				," &
+      "161	(BC_1,	*,		internal,	0)				," &
+      "160	(BC_1,	*,		internal,	0)				," &
+      "159	(BC_1,	*,		internal,	0)				," &
       "158	(BC_1,	*,		CONTROL,	1)				," &
       "157	(BC_1,	PB13,		OUTPUT3,	X,	158,	1,	Z)	," &
       "156	(BC_4,	PB13,		INPUT,  	X)				," &
@@ -631,18 +626,18 @@
       "5	(BC_1,	*,		CONTROL,	1)				," &
       "4	(BC_1,	PE0,		OUTPUT3,	X,	5,	1,	Z)	," &
       "3	(BC_4,	PE0,		INPUT,  	X)				," &
-      "2	(BC_1,	*,		CONTROL,	1)				," &
-      "1	(BC_1,	PE1,		OUTPUT3,	X,	2,	1,	Z)	," &
-      "0	(BC_4,	PE1,		INPUT,  	X)				 " ;
+      "2	(BC_1,	*,		internal,	0)				," &
+      "1	(BC_1,	*,		internal,	0)				," &
+      "0	(BC_1,	*,		internal,	0)				 " ;
         									      
-    attribute DESIGN_WARNING of STM32U3B5_3C5_LQFP100: entity is 				      
+    attribute DESIGN_WARNING of STM32U3B5_3C5_LQFP100_SMPS: entity is 				      
       "Device configuration can effect boundary scan behavior. " &		      
       "Keep the NRST pin low to ensure default boundary scan operation " &	      
       "as described in this file." ;
 
 					      
-end STM32U3B5_3C5_LQFP100;
+end STM32U3B5_3C5_LQFP100_SMPS;
 
 									      
--- ******************* (C) COPYRIGHT 2025 STMicroelectronics *****END OF FILE********
+-- ******************* (C) COPYRIGHT 2026 STMicroelectronics *****END OF FILE********
 

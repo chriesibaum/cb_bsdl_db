@@ -115,6 +115,8 @@ clean:
 	@rm -rf ./$(BUILD_DIR)
 	@rm -rf ./reports/
 	@rm -f ./.coverage
+	@find . -type f -name "*.log" -delete
+	@find . -type f -name "*.log.*" -delete
 
 
 mr_proper: clean

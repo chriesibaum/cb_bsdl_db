@@ -1,8 +1,8 @@
 ************************************************************************************
 * @file    readme.txt                                                              *
 * @author  MCD Application Team                                                    *
-* @version V2.1                                                                    *
-* @date    10-January-2025                                                         *
+* @version V2.2                                                                    *
+* @date    24-October-2025                                                         *
 * @brief   Boundary Scan Description Language(BSDL) files for the STM32U5 MCUs.    *
 ************************************************************************************
 * COPYRIGHT(c) 2025 STMicroelectronics                                             * 
@@ -125,11 +125,15 @@ WARNING : Do not combine both BSDL files in a single TAP with 9-bit wide !
 
 For more details on the internal TAPs description refer to the Reference Manual
 of the selected STM32xxxx device , Section : JTAG TAP connection.
+=========================
+* V2.2 - 24-October-2025 
+=========================
+ + Updated the STM32U575_U585_LQFP144 file.
 
 =========================
 * V2.1 - 10-January-2025 
 =========================
- + Update the CortexMx.bsd file by changing IDCODE = XBA00477 to IDCODE = XBA04477
+ + Updated the CortexMx.bsd file by changing IDCODE = XBA00477 to IDCODE = XBA04477
 
 ========================
 * V2.0 - 29-October-2024
@@ -138,15 +142,15 @@ of the selected STM32xxxx device , Section : JTAG TAP connection.
  + Added the BSDL files for STM32U5F7_5G7 devices.
  + Added the BSDL files for STM32U5F7_5G7_SMPS devices.
  + Added the BSDL files for STM32U5F9_5G9_DSI_SMPS devices.
- + Updating WLCSP56_SMPS BSDL file for STM32U535_545 devices.
+ + Updated WLCSP56_SMPS BSDL file for STM32U535_545 devices.
 
 =========================
 * V1.3 19-May-2023 
 =========================
- + Updating LQFP48/UFQFPN48,LQFP64,LQFP100,UFBGA64 and UFBGA100 BSDL files for STM32U535_545 devices.
- + Updating LQFP48/UFQFPN48,LQFP64,LQFP100,UFBGA64,UFBGA100,WLCSP56 and WLCSP72 BSDL files for STM32U535_545_SMPS devices.
- + Updating TFBGA169,LQFP144,UFBGA132,LQFP100 and LQFP64 BSDL files for STM32U595_599_5A5_5A9 devices.
- + Updating TFBGA216_DSI,WLCSP208_DSI,TFBGA169,WLCSP150_DSI,WLCSP150,LQFP144,UFBGA132,LQFP100 and LQFP64 BSDL files for STM32U595_599_5A5_5A9_SMPS devices.
+ + Updated LQFP48/UFQFPN48,LQFP64,LQFP100,UFBGA64 and UFBGA100 BSDL files for STM32U535_545 devices.
+ + Updated LQFP48/UFQFPN48,LQFP64,LQFP100,UFBGA64,UFBGA100,WLCSP56 and WLCSP72 BSDL files for STM32U535_545_SMPS devices.
+ + Updated TFBGA169,LQFP144,UFBGA132,LQFP100 and LQFP64 BSDL files for STM32U595_599_5A5_5A9 devices.
+ + Updated TFBGA216_DSI,WLCSP208_DSI,TFBGA169,WLCSP150_DSI,WLCSP150,LQFP144,UFBGA132,LQFP100 and LQFP64 BSDL files for STM32U595_599_5A5_5A9_SMPS devices.
 
 =========================
 * V1.2 - 24-Feb-2023 
@@ -158,7 +162,7 @@ of the selected STM32xxxx device , Section : JTAG TAP connection.
 * V1.1 - 22-August-2022 
 =========================
  + Added the CortexMx.bsd file 
- + Updating WLCSP90 BSDL file for STM32U575_585_SMPS devices.
+ + Updated WLCSP90 BSDL file for STM32U575_585_SMPS devices.
 
 =========================
 * V1.0 - 02-July-2021 

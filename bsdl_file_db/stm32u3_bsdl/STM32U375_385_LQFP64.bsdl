@@ -1,10 +1,10 @@
 -- ****************** (C) COPYRIGHT 2025 STMicroelectronics **************************
--- * File Name          : STM32U375_385_LQFP64_SMPS.bsd                              *
+-- * File Name          : STM32U375_385_LQFP64.bsd                                   *
 -- * Author             : STMicroelectronics www.st.com                              *
 -- * Version            : V1.0                                                       *
--- * Date               : 10-January-2025                                            *
+-- * Date               : 05-November-2025                                           *
 -- * Description        : Boundary Scan Description Language (BSDL) file for the     *
--- *                      STM32U375_385_LQFP64_SMPS Microcontrollers.                *
+-- *                      STM32U375_385_LQFP64 Microcontrollers.                     *
 -- ***********************************************************************************
 -- * THE PRESENT SOFTWARE WHICH IS FOR GUIDANCE ONLY AIMS AT PROVIDING CUSTOMERS     *
 -- * WITH CODING INFORMATION REGARDING THEIR PRODUCTS IN ORDER FOR THEM TO SAVE TIME.*
@@ -16,11 +16,11 @@
 -- * This BSDL file has been syntaxed checked and validated by:                      *                                                                 
 -- * GOEPEL SyntaxChecker Version 3.1.2                                              *
 -- ***********************************************************************************
- entity STM32U375_385_LQFP64_SMPS is					
+ entity STM32U375_385_LQFP64 is					
  
  -- This section identifies the default device package selected.
    
-   generic (PHYSICAL_PIN_MAP: string:= "LQFP64_SMPS_PACKAGE");
+   generic (PHYSICAL_PIN_MAP: string:= "LQFP64_PACKAGE");
    
 -- This section declares all the ports in the design.
    
@@ -51,7 +51,9 @@
             PB6        : inout   bit;
             PB7        : inout   bit;
 			PB8        : inout   bit;
-            PB10       : inout   bit;		
+			PB9        : inout   bit;
+            PB10       : inout   bit;
+            PB12       : inout   bit;			
             PB13       : inout   bit;
             PB14       : inout   bit;
             PB15       : inout   bit;
@@ -59,6 +61,8 @@
             PC1        : inout   bit;
             PC2        : inout   bit;
             PC3        : inout   bit;
+			PC4        : inout   bit;
+			PC5        : inout   bit;
             PC6        : inout   bit;
             PC7        : inout   bit;
             PC8        : inout   bit;
@@ -74,33 +78,30 @@
             PH1        : inout   bit;
             PH3        : inout   bit;
             VBAT       : linkage bit;
-			VDD11      : linkage bit_vector(0 to 1);
-            VDD        : linkage bit_vector(0 to 2);
+			VCAP       : linkage bit;
+            VDD       : linkage bit_vector(0 to 2);
             VDDA       : linkage bit;
-            VDDSMPS    : linkage bit;
             VDDUSB     : linkage bit;
-            VLXSMPS    : linkage bit;
-            VSS        : linkage bit_vector(0 to 2);
-            VSSA       : linkage bit;
-            VSSSMPS    : linkage bit
+            VSS        : linkage bit_vector(0 to 3);
+            VSSA       : linkage bit
 	);
 
    use STD_1149_1_2001.all;
    
-   attribute COMPONENT_CONFORMANCE of STM32U375_385_LQFP64_SMPS: entity is "STD_1149_1_2001";
+   attribute COMPONENT_CONFORMANCE of STM32U375_385_LQFP64: entity is "STD_1149_1_2001";
    
-   attribute PIN_MAP of STM32U375_385_LQFP64_SMPS : entity is PHYSICAL_PIN_MAP;
+   attribute PIN_MAP of STM32U375_385_LQFP64 : entity is PHYSICAL_PIN_MAP;
    
 -- This section specifies the pin map for each port. This information is extracted from the 
 -- port-to-pin map file that was read in using the "read_pin_map" command.
    
-     constant LQFP64_SMPS_PACKAGE: PIN_MAP_STRING :=
+     constant LQFP64_PACKAGE: PIN_MAP_STRING :=
          "JTCK       : 49," &
          "JTDI       : 50," &
-         "JTDO       : 55," & 
+         "JTDO       : 55," &
          "JTMS       : 46," &
          "JTRST      : 56," &
-         "NRST       : 7," & 
+         "NRST       : 7," &
          "PA0        : 14," & 
          "PA1        : 15," & 
          "PA2        : 16," &
@@ -109,29 +110,33 @@
          "PA5        : 21," &
          "PA6        : 22," &
          "PA7        : 23," &
-         "PA8        : 41," & 
+         "PA8        : 41," &
          "PA9        : 42," &
          "PA10       : 43," &
-         "PA11       : 44," &  
+         "PA11       : 44," & 
          "PA12       : 45," & 
-         "PB0        : 24," & 
-         "PB1        : 25," & 
-         "PB2        : 26," & 
+         "PB0        : 26," & 
+         "PB1        : 27," &
+         "PB2        : 28," & 
          "PB5        : 57," &
          "PB6        : 58," &
          "PB7        : 59," &
 		 "PB8        : 61," &
-		 "PB10       : 27," &
+		 "PB9        : 62," &
+		 "PB10       : 29," &
+		 "PB12       : 33," &
          "PB13       : 34," &
          "PB14       : 35," &
          "PB15       : 36," &
          "PC0        : 8," &
          "PC1        : 9," &
          "PC2        : 10," &
-         "PC3        : 11," &		 
+         "PC3        : 11," &
+         "PC4        : 24," &
+         "PC5        : 25," &		 
          "PC6        : 37," &
          "PC7        : 38," &
-         "PC8        : 39," & 
+         "PC8        : 39," &
          "PC9        : 40," &
 		 "PC10       : 51," &
          "PC11       : 52," &
@@ -144,15 +149,12 @@
          "PH1        : 6," & 
          "PH3        : 60," &
 		 "VBAT       : 1," & 
-         "VDD11      : (31, 62)," &  
-         "VDD        : (19, 33, 64)," &
+         "VCAP       : 30," & 
+         "VDD        : (19, 32, 64)," &
          "VDDA       : 13," &
-         "VDDSMPS    : 29," & 
          "VDDUSB     : 48," &
-         "VLXSMPS    : 28," & 
-         "VSS        : (18, 32, 63)," &
-         "VSSA       : 12," & 
-         "VSSSMPS    : 30"; 
+         "VSS        : (18, 31,47, 63)," &
+         "VSSA       : 12";
 	  
 -- This section specifies the TAP ports. For the TAP TCK port, the parameters in the brackets are:
 --        First Field : Maximum  TCK frequency.
@@ -168,16 +170,16 @@
 -- design ports and the values that they should be set to, in order to enable 
 -- compliance to IEEE Std 1149.1
    
-   attribute COMPLIANCE_PATTERNS of STM32U375_385_LQFP64_SMPS: entity is 
+   attribute COMPLIANCE_PATTERNS of STM32U375_385_LQFP64: entity is 
         "(NRST) (0)";
    
 -- Specifies the number of bits in the instruction register.
 
-   attribute INSTRUCTION_LENGTH of STM32U375_385_LQFP64_SMPS: entity is 5;
+   attribute INSTRUCTION_LENGTH of STM32U375_385_LQFP64: entity is 5;
 
 -- Specifies the boundary-scan instructions implemented in the design and their opcodes.
    
-   attribute INSTRUCTION_OPCODE of STM32U375_385_LQFP64_SMPS: entity is 
+   attribute INSTRUCTION_OPCODE of STM32U375_385_LQFP64: entity is 
      "BYPASS  (11111)," &
      "EXTEST  (00000)," &
      "SAMPLE  (00010)," &
@@ -188,12 +190,12 @@
 -- passes through the Capture-IR state. The standard mandates that the two LSBs must be "01". The 
 -- remaining bits are design specific.
    
-   attribute INSTRUCTION_CAPTURE of STM32U375_385_LQFP64_SMPS: entity is "XXX01";
+   attribute INSTRUCTION_CAPTURE of STM32U375_385_LQFP64: entity is "XXX01";
 
 -- Specifies the bit pattern that is loaded into the DEVICE_ID register during the IDCODE 
 -- instruction when the TAP controller passes through the Capture-DR state.
    
-   attribute IDCODE_REGISTER of STM32U375_385_LQFP64_SMPS: entity is 
+   attribute IDCODE_REGISTER of STM32U375_385_LQFP64: entity is 
      "0001" &                  
  -- 4-bit version number
      "0110010001010100" &      
@@ -206,14 +208,14 @@
  -- This section specifies the test data register placed between TDI and TDO for each implemented 
 -- instruction.
    
-   attribute REGISTER_ACCESS of STM32U375_385_LQFP64_SMPS: entity is 
+   attribute REGISTER_ACCESS of STM32U375_385_LQFP64: entity is 
         "BYPASS    (BYPASS)," &
         "BOUNDARY  (EXTEST, SAMPLE, PRELOAD)," &
         "DEVICE_ID (IDCODE)";
 
 -- Specifies the length of the boundary scan register.
    
-   attribute BOUNDARY_LENGTH of STM32U375_385_LQFP64_SMPS: entity is 276;
+   attribute BOUNDARY_LENGTH of STM32U375_385_LQFP64: entity is 276;
  
 -- The following list specifies the characteristics of each cell in the boundary scan register from 
 -- TDI to TDO. The following is a description of the label fields:
@@ -230,7 +232,7 @@
 --                enable for the corresponding port.
 --      rslt    : Resulting state. Shows the state of the driver when it is disabled.
   
-    attribute BOUNDARY_REGISTER of STM32U375_385_LQFP64_SMPS: entity is 
+    attribute BOUNDARY_REGISTER of STM32U375_385_LQFP64: entity is 
 --
 --    num	cell	port		function	safe  [ccell  disval  rslt]
 --
@@ -300,12 +302,12 @@
        "212      (BC_1,       *,          CONTROL,        1),                     	" &
        "211      (BC_1,     PA7,          OUTPUT3,        X,	 212,	1,	Z),	" &
        "210      (BC_4,     PA7,          INPUT,	  X),				" &
-       "209      (BC_1,	*, internal, 0 ),"   &
-       "208      (BC_1,	*, internal, 0 ),"   &
-       "207      (BC_1,	*, internal, 0 ),"   &
-       "206      (BC_1,	*, internal, 0 ),"   &
-       "205      (BC_1,	*, internal, 0 ),"   &
-       "204      (BC_1,	*, internal, 0 ),"   &
+       "209      (BC_1,       *,          CONTROL,        1),                     	" &
+       "208      (BC_1,     PC4,          OUTPUT3,        X,	 209,	1,	Z),	" &
+       "207      (BC_4,     PC4,          INPUT,	  X),				" &
+       "206      (BC_1,       *,          CONTROL,        1),                     	" &
+       "205      (BC_1,     PC5,          OUTPUT3,        X,	 206,	1,	Z),	" &
+       "204      (BC_4,     PC5,          INPUT,	  X),				" &
        "203      (BC_1,       *,          CONTROL,        1),                     	" &
        "202      (BC_1,     PB0,          OUTPUT3,        X,	 203,	1,	Z),	" &
        "201      (BC_4,     PB0,          INPUT,	  X),				" &
@@ -348,9 +350,9 @@
        "164      (BC_1,	*, internal, 0 ),"   &
        "163      (BC_1,	*, internal, 0 ),"   &
        "162      (BC_1,	*, internal, 0 ),"   &
-       "161      (BC_1,	*, internal, 0 ),"   &
-       "160      (BC_1,	*, internal, 0 ),"   &
-       "159      (BC_1,	*, internal, 0 ),"   &
+       "161      (BC_1,       *,          CONTROL,        1),                     	" &
+       "160      (BC_1,    PB12,          OUTPUT3,        X,	 161,	1,	Z),	" &
+       "159      (BC_4,    PB12,          INPUT,	  X),				" &
        "158      (BC_1,       *,          CONTROL,        1),                     	" &
        "157      (BC_1,    PB13,          OUTPUT3,        X,	 158,	1,	Z),	" &
        "156      (BC_4,    PB13,          INPUT,	  X),				" &
@@ -501,9 +503,9 @@
        "11       (BC_1,       *,          CONTROL,        1),                     	" &
        "10       (BC_1,     PB8,          OUTPUT3,        X,	  11,	1,	Z),	" &
        "9        (BC_4,     PB8,          INPUT,	  X),				" &
-       "8        (BC_1,	*, internal, 0 ),"   &
-       "7        (BC_1,	*, internal, 0 ),"   &
-       "6        (BC_1,	*, internal, 0 ),"   &
+       "8        (BC_1,       *,          CONTROL,        1),                     	" &
+       "7        (BC_1,     PB9,          OUTPUT3,        X,	   8,	1,	Z),	" &
+       "6        (BC_4,     PB9,          INPUT,	  X),				" &
        "5        (BC_1,	*, internal, 0 ),"   &
        "4        (BC_1,	*, internal, 0 ),"   &
        "3        (BC_1,	*, internal, 0 ),"   &
@@ -511,10 +513,10 @@
        "1        (BC_1,	*, internal, 0 ),"   &
        "0        (BC_1,	*, internal, 0 )" ; 
 
-    attribute DESIGN_WARNING of STM32U375_385_LQFP64_SMPS: entity is 				      
+    attribute DESIGN_WARNING of STM32U375_385_LQFP64: entity is 				      
       "Device configuration can effect boundary scan behavior. " &		      
       "Keep the NRST pin low to ensure default boundary scan operation " &	      
       "as described in this file." ;
 
 					      
-end STM32U375_385_LQFP64_SMPS;
+end STM32U375_385_LQFP64;

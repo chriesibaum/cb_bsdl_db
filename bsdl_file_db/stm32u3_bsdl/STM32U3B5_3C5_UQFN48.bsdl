@@ -1,10 +1,10 @@
--- ****************** (C) COPYRIGHT 2025 STMicroelectronics **************************
--- * File Name          : STM32U3B5_3C5_UQFN48_SMPS.bsd                              *
+-- ****************** (C) COPYRIGHT 2026 STMicroelectronics **************************
+-- * File Name          : STM32U3B5_3C5_UQFN48.bsd                                   *
 -- * Author             : STMicroelectronics www.st.com                              *
 -- * Version            : V1.0                                                       *
--- * Date               : 12-August-2025                                             *
+-- * Date               : 13-March-2026                                              *
 -- * Description        : Boundary Scan Description Language (BSDL) file for the     *
--- *                      STM32U3B5_3C5_UQFN48_SMPS Microcontrollers.                *
+-- *                      STM32U3B5_3C5_UQFN48 Microcontrollers.                     *
 -- ***********************************************************************************
 -- * THE PRESENT SOFTWARE WHICH IS FOR GUIDANCE ONLY AIMS AT PROVIDING CUSTOMERS     *
 -- * WITH CODING INFORMATION REGARDING THEIR PRODUCTS IN ORDER FOR THEM TO SAVE TIME.*
@@ -16,9 +16,9 @@
 -- * This BSDL file has been syntaxed checked and validated by:                      *                                                                 
 -- * GOEPEL SyntaxChecker Version 3.1.2                                              *
 -- *********************************************************************************** 
- entity STM32U3B5_3C5_UQFN48_SMPS is					
+ entity STM32U3B5_3C5_UQFN48 is					
  -- This section identifies the default device package selected.
- generic (PHYSICAL_PIN_MAP: string:= "UQFN48_SMPS_PACKAGE");
+ generic (PHYSICAL_PIN_MAP: string:= "UQFN48_PACKAGE");
  -- This section declares all the ports in the design.	 
    port ( 
       VBAT		: linkage bit;
@@ -39,9 +39,10 @@
       PA7		: inout bit;
       PB0		: inout bit;
       PB1		: inout bit;
-      VLXSMPS		: linkage bit;
-      VDDSMPS		: linkage bit;
-      VSSSMPS		: linkage bit;
+      PB2		: inout bit;
+      PB10		: inout bit;
+      VCAP		: linkage bit;
+      PB12		: inout bit;
       PB13		: inout bit;
       PB14		: inout bit;
       PB15		: inout bit;
@@ -55,9 +56,9 @@
       PB7		: inout bit;
       PH3		: inout bit;
       PB8		: inout bit;
-      VDD11		: linkage bit_vector(0 to 1);
-      VSS   	: linkage bit_vector(0 to 2);
-      VDD		: linkage bit_vector(0 to 2);
+      PB9		: inout bit;
+      VSS		: linkage bit_vector(0 to 2);
+      VDD      	: linkage bit_vector(0 to 2);
       JTDI		: in    bit;				  
       JTMS		: in    bit;				  
       JTCK		: in    bit;				  
@@ -70,14 +71,14 @@
 --------------------------------------------------------------------------------
     use STD_1149_1_2001.all;
 
-    attribute COMPONENT_CONFORMANCE of STM32U3B5_3C5_UQFN48_SMPS: entity is "STD_1149_1_2001";
+    attribute COMPONENT_CONFORMANCE of STM32U3B5_3C5_UQFN48: entity is "STD_1149_1_2001";
 
-    attribute PIN_MAP of STM32U3B5_3C5_UQFN48_SMPS : entity is PHYSICAL_PIN_MAP;
+    attribute PIN_MAP of STM32U3B5_3C5_UQFN48 : entity is PHYSICAL_PIN_MAP;
 
 -- This section specifies the pin map for each port. This information is extracted from the
 -- port-to-pin map file that was read in using the "read_pin_map" command.
 
-    constant UQFN48_SMPS_PACKAGE: PIN_MAP_STRING :=   
+    constant UQFN48_PACKAGE: PIN_MAP_STRING :=   
       "VBAT : 1  ," & 
       "PC13 : 2  ," & 
       "PC14 : 3  ," & 
@@ -97,9 +98,10 @@
       "PA7 : 17  ," & 
       "PB0 : 18  ," & 
       "PB1 : 19  ," & 
-      "VLXSMPS : 20  ," & 
-      "VDDSMPS : 21  ," & 
-      "VSSSMPS : 22  ," & 
+      "PB2 : 20  ," & 
+      "PB10 : 21  ," & 
+      "VCAP : 22  ," & 
+      "PB12 : 25  ," & 
       "PB13 : 26  ," & 
       "PB14 : 27  ," & 
       "PB15 : 28  ," & 
@@ -118,9 +120,9 @@
       "PB7 : 43  ," & 
       "PH3 : 44  ," & 
       "PB8 : 45  ," & 
-      "VDD11 : (23, 46)  ," & 
-      "VSS : (24, 35, 47)  ," & 
-      "VDD : (25, 36, 48) ";
+      "PB9 : 46  ," & 
+      "VSS : (23, 35, 47)  ," & 
+      "VDD : (24, 36, 48) ";
 
 
 -- This section specifies the TAP ports. For the TAP TCK port, the parameters in the brackets are:
@@ -138,17 +140,17 @@
 -- compliance to IEEE Std 1149.1
 
    
-   attribute COMPLIANCE_PATTERNS of STM32U3B5_3C5_UQFN48_SMPS: entity is 
+   attribute COMPLIANCE_PATTERNS of STM32U3B5_3C5_UQFN48: entity is 
         "(NRST) (0)";
 
    
 -- Specifies the number of bits in the instruction register.
 
-   attribute INSTRUCTION_LENGTH of STM32U3B5_3C5_UQFN48_SMPS: entity is 5;
+   attribute INSTRUCTION_LENGTH of STM32U3B5_3C5_UQFN48: entity is 5;
 
 -- Specifies the boundary-scan instructions implemented in the design and their opcodes.
    
-   attribute INSTRUCTION_OPCODE of STM32U3B5_3C5_UQFN48_SMPS: entity is 
+   attribute INSTRUCTION_OPCODE of STM32U3B5_3C5_UQFN48: entity is 
      "BYPASS  (11111)," &
      "EXTEST  (00000)," &
      "SAMPLE  (00010)," &
@@ -159,12 +161,12 @@
 -- passes through the Capture-IR state. The standard mandates that the two LSBs must be "01". The 
 -- remaining bits are design specific.
    
-   attribute INSTRUCTION_CAPTURE of STM32U3B5_3C5_UQFN48_SMPS: entity is "XXX01";
+   attribute INSTRUCTION_CAPTURE of STM32U3B5_3C5_UQFN48: entity is "XXX01";
 
 -- Specifies the bit pattern that is loaded into the DEVICE_ID register during the IDCODE 
 -- instruction when the TAP controller passes through the Capture-DR state.
    
-   attribute IDCODE_REGISTER of STM32U3B5_3C5_UQFN48_SMPS: entity is 
+   attribute IDCODE_REGISTER of STM32U3B5_3C5_UQFN48: entity is 
      "XXXX" &              -- 4-bit version number
     "0110010000101010" &  -- 16-bit part number
      "00000100000" &       -- 11-bit identity of the manufacturer
@@ -173,14 +175,14 @@
  -- This section specifies the test data register placed between TDI and TDO for each implemented 
 -- instruction.
    
-  attribute REGISTER_ACCESS of STM32U3B5_3C5_UQFN48_SMPS: entity is 
+  attribute REGISTER_ACCESS of STM32U3B5_3C5_UQFN48: entity is 
        "BYPASS    (BYPASS)," &
        "BOUNDARY  (EXTEST, SAMPLE, PRELOAD)," &
        "DEVICE_ID (IDCODE)";
 
 -- Specifies the length of the boundary scan register.
    
-   attribute BOUNDARY_LENGTH of STM32U3B5_3C5_UQFN48_SMPS: entity is 330;
+   attribute BOUNDARY_LENGTH of STM32U3B5_3C5_UQFN48: entity is 330;
  
 -- The following list specifies the characteristics of each cell in the boundary scan register from 
 -- TDI to TDO. The following is a description of the label fields:
@@ -197,7 +199,7 @@
 --                enable for the corresponding port.
 --      rslt    : Resulting state. Shows the state of the driver when it is disabled.
    
-   attribute BOUNDARY_REGISTER of STM32U3B5_3C5_UQFN48_SMPS: entity is 
+   attribute BOUNDARY_REGISTER of STM32U3B5_3C5_UQFN48: entity is 
 --     
 --    num	cell	port		function	safe  [ccell  disval  rslt]
 --     
@@ -314,9 +316,9 @@
       "221	(BC_1,	*,		CONTROL,	1)				," &
       "220	(BC_1,	PB1,		OUTPUT3,	X,	221,	1,	Z)	," &
       "219	(BC_4,	PB1,		INPUT,  	X)				," &
-      "218	(BC_1,	*,		internal,	0)				," &
-      "217	(BC_1,	*,		internal,	0)				," &
-      "216	(BC_1,	*,		internal,	0)				," &
+      "218	(BC_1,	*,		CONTROL,	1)				," &
+      "217	(BC_1,	PB2,		OUTPUT3,	X,	218,	1,	Z)	," &
+      "216	(BC_4,	PB2,		INPUT,  	X)				," &
       "215	(BC_1,	*,		internal,	0)				," &
       "214	(BC_1,	*,		internal,	0)				," &
       "213	(BC_1,	*,		internal,	0)				," &
@@ -365,15 +367,15 @@
       "170	(BC_1,	*,		internal,	0)				," &
       "169	(BC_1,	*,		internal,	0)				," &
       "168	(BC_1,	*,		internal,	0)				," &
-      "167	(BC_1,	*,		internal,	0)				," &
-      "166	(BC_1,	*,		internal,	0)				," &
-      "165	(BC_1,	*,		internal,	0)				," &
+      "167	(BC_1,	*,		CONTROL,	1)				," &
+      "166	(BC_1,	PB10,		OUTPUT3,	X,	167,	1,	Z)	," &
+      "165	(BC_4,	PB10,		INPUT,  	X)				," &
       "164	(BC_1,	*,		internal,	0)				," &
       "163	(BC_1,	*,		internal,	0)				," &
       "162	(BC_1,	*,		internal,	0)				," &
-      "161	(BC_1,	*,		internal,	0)				," &
-      "160	(BC_1,	*,		internal,	0)				," &
-      "159	(BC_1,	*,		internal,	0)				," &
+      "161	(BC_1,	*,		CONTROL,	1)				," &
+      "160	(BC_1,	PB12,		OUTPUT3,	X,	161,	1,	Z)	," &
+      "159	(BC_4,	PB12,		INPUT,  	X)				," &
       "158	(BC_1,	*,		CONTROL,	1)				," &
       "157	(BC_1,	PB13,		OUTPUT3,	X,	158,	1,	Z)	," &
       "156	(BC_4,	PB13,		INPUT,  	X)				," &
@@ -524,9 +526,9 @@
       "11	(BC_1,	*,		CONTROL,	1)				," &
       "10	(BC_1,	PB8,		OUTPUT3,	X,	11,	1,	Z)	," &
       "9	(BC_4,	PB8,		INPUT,  	X)				," &
-      "8	(BC_1,	*,		internal,	0)				," &
-      "7	(BC_1,	*,		internal,	0)				," &
-      "6	(BC_1,	*,		internal,	0)				," &
+      "8	(BC_1,	*,		CONTROL,	1)				," &
+      "7	(BC_1,	PB9,		OUTPUT3,	X,	8,	1,	Z)	," &
+      "6	(BC_4,	PB9,		INPUT,  	X)				," &
       "5	(BC_1,	*,		internal,	0)				," &
       "4	(BC_1,	*,		internal,	0)				," &
       "3	(BC_1,	*,		internal,	0)				," &
@@ -534,14 +536,14 @@
       "1	(BC_1,	*,		internal,	0)				," &
       "0	(BC_1,	*,		internal,	0)				 " ;
         									      
-    attribute DESIGN_WARNING of STM32U3B5_3C5_UQFN48_SMPS: entity is 				      
+    attribute DESIGN_WARNING of STM32U3B5_3C5_UQFN48: entity is 				      
       "Device configuration can effect boundary scan behavior. " &		      
       "Keep the NRST pin low to ensure default boundary scan operation " &	      
       "as described in this file." ;
 
 					      
-end STM32U3B5_3C5_UQFN48_SMPS;
+end STM32U3B5_3C5_UQFN48;
 
 									      
--- ******************* (C) COPYRIGHT 2025 STMicroelectronics *****END OF FILE********
+-- ******************* (C) COPYRIGHT 2026 STMicroelectronics *****END OF FILE********
 

@@ -13,60 +13,64 @@
       "entity_family_name": "STM32U3B5_3C5*",
       "entries": [
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U3B5_3C5_LQFP100.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U3B5_3C5_LQFP100.bsdl",
           "entity_name": "STM32U3B5_3C5_LQFP100"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U3B5_3C5_LQFP100_SMPS.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U3B5_3C5_LQFP100_SMPS.bsdl",
           "entity_name": "STM32U3B5_3C5_LQFP100_SMPS"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U3B5_3C5_LQFP144.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U3B5_3C5_LQFP144.bsdl",
           "entity_name": "STM32U3B5_3C5_LQFP144"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U3B5_3C5_LQFP144_SMPS.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U3B5_3C5_LQFP144_SMPS.bsdl",
           "entity_name": "STM32U3B5_3C5_LQFP144_SMPS"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U3B5_3C5_LQFP48.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U3B5_3C5_LQFP48.bsdl",
           "entity_name": "STM32U3B5_3C5_LQFP48"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U3B5_3C5_LQFP48_SMPS.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U3B5_3C5_LQFP48_SMPS.bsdl",
           "entity_name": "STM32U3B5_3C5_LQFP48_SMPS"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U3B5_3C5_LQFP64.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U3B5_3C5_LQFP64.bsdl",
           "entity_name": "STM32U3B5_3C5_LQFP64"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U3B5_3C5_LQFP64_SMPS.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U3B5_3C5_LQFP64_SMPS.bsdl",
           "entity_name": "STM32U3B5_3C5_LQFP64_SMPS"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U3B5_3C5_UFBGA132.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U3B5_3C5_UFBGA132.bsdl",
           "entity_name": "STM32U3B5_3C5_UFBGA132"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U3B5_3C5_UFBGA132_SMPS.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U3B5_3C5_UFBGA132_SMPS.bsdl",
           "entity_name": "STM32U3B5_3C5_UFBGA132_SMPS"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U3B5_3C5_UQFN48.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U3B5_3C5_UQFN48.bsdl",
           "entity_name": "STM32U3B5_3C5_UQFN48"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U3B5_3C5_UQFN48_SMPS.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U3B5_3C5_UQFN48_SMPS.bsdl",
           "entity_name": "STM32U3B5_3C5_UQFN48_SMPS"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U3B5_3C5_WLCSP126_SMPS.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U3B5_3C5_WLCSP126_SMPS.bsdl",
           "entity_name": "STM32U3B5_3C5_WLCSP126_SMPS"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U3B5_3C5_WLCSP72_SMPS.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U3B5_3C5_WLCSP72_SMPS.bsdl",
           "entity_name": "STM32U3B5_3C5_WLCSP72_SMPS"
+        },
+        {
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U3B5_3C5_WLCSP99_SMPS.bsdl",
+          "entity_name": "STM32U3B5_3C5_WLCSP99_SMPS"
         }
       ]
     },
@@ -74,67 +78,67 @@
       "entity_family_name": "STM32U375_385*",
       "entries": [
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U375_385_LQFP100.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U375_385_LQFP100.bsdl",
           "entity_name": "STM32U375_385_LQFP100_SMPS"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U375_385_LQFP100_SMPS.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U375_385_LQFP100_SMPS.bsdl",
           "entity_name": "STM32U375_385_LQFP100_SMPS"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U375_385_LQFP48.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U375_385_LQFP48.bsdl",
           "entity_name": "STM32U375_385_LQFP48"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U375_385_LQFP48_SMPS.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U375_385_LQFP48_SMPS.bsdl",
           "entity_name": "STM32U375_385_LQFP48_SMPS"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U375_385_LQFP64.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U375_385_LQFP64.bsdl",
           "entity_name": "STM32U375_385_LQFP64"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U375_385_LQFP64_SMPS.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U375_385_LQFP64_SMPS.bsdl",
           "entity_name": "STM32U375_385_LQFP64_SMPS"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U375_385_UFBGA100.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U375_385_UFBGA100.bsdl",
           "entity_name": "STM32U375_385_UFBGA100"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U375_385_UFBGA100_SMPS.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U375_385_UFBGA100_SMPS.bsdl",
           "entity_name": "STM32U375_385_UFBGA100_SMPS"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U375_385_UFBGA64.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U375_385_UFBGA64.bsdl",
           "entity_name": "STM32U375_385_UFBGA64"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U375_385_UFBGA64_SMPS.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U375_385_UFBGA64_SMPS.bsdl",
           "entity_name": "STM32U375_385_UFBGA64_SMPS"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U375_385_UQFN32.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U375_385_UQFN32.bsdl",
           "entity_name": "STM32U375_385_UQFN32"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U375_385_UQFN48.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U375_385_UQFN48.bsdl",
           "entity_name": "STM32U375_385_UQFN48"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U375_385_UQFN48_SMPS.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U375_385_UQFN48_SMPS.bsdl",
           "entity_name": "STM32U375_385_UQFN48_SMPS"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U375_385_WLCSP52_SMPS.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U375_385_WLCSP52_SMPS.bsdl",
           "entity_name": "STM32U375_385_WLCSP52_SMPS"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U375_385_WLCSP68_G_SMPS.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U375_385_WLCSP68_G_SMPS.bsdl",
           "entity_name": "STM32U375_385_WLCSP68_G_SMPS"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/STM32U375_385_WLCSP68_Q_SMPS.bsdl",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/STM32U375_385_WLCSP68_Q_SMPS.bsdl",
           "entity_name": "STM32U375_385_WLCSP68_Q_SMPS"
         }
       ]
@@ -506,6 +510,10 @@
       "entity_family_name": "CortexMx",
       "entries": [
         {
+          "bsdl_file": "bsdl_file_db/arm_cortex/CORTEXMX.bsdl",
+          "entity_name": "CortexMx"
+        },
+        {
           "bsdl_file": "bsdl_file_db/stm32g4_bsdl/CortexMx.bsd",
           "entity_name": "CortexMx"
         }
@@ -519,7 +527,7 @@
           "entity_name": "CortexM33"
         },
         {
-          "bsdl_file": "bsdl_file_db/stm32u3-bsdl/CortexMx.bsd",
+          "bsdl_file": "bsdl_file_db/stm32u3_bsdl/CortexMx.bsd",
           "entity_name": "CortexM33"
         },
         {
@@ -532,7 +540,7 @@
   "no_id_code_files": [],
   "parse_errors": [],
   "summary": {
-    "entries": 117,
+    "entries": 119,
     "id_codes": 12,
     "no_id_code_files": 0,
     "parse_errors": 0

@@ -1,10 +1,10 @@
--- ****************** (C) COPYRIGHT 2025 STMicroelectronics **************************
--- * File Name          : STM32U3B5_3C5_UFBGA132.bsd                                 *
+-- ****************** (C) COPYRIGHT 2026 STMicroelectronics **************************
+-- * File Name          : STM32U3B5_3C5_LQFP144.bsd                                  *
 -- * Author             : STMicroelectronics www.st.com                              *
 -- * Version            : V1.0                                                       *
--- * Date               : 12-August-2025                                             *
+-- * Date               : 13-March-2026                                              *
 -- * Description        : Boundary Scan Description Language (BSDL) file for the     *
--- *                      STM32U3B5_3C5_UFBGA132 Microcontrollers.                   *
+-- *                      STM32U3B5_3C5_LQFP144 Microcontrollers.                    *
 -- ***********************************************************************************
 -- * THE PRESENT SOFTWARE WHICH IS FOR GUIDANCE ONLY AIMS AT PROVIDING CUSTOMERS     *
 -- * WITH CODING INFORMATION REGARDING THEIR PRODUCTS IN ORDER FOR THEM TO SAVE TIME.*
@@ -15,10 +15,10 @@
 -- ***********************************************************************************
 -- * This BSDL file has been syntaxed checked and validated by:                      *                                                                 
 -- * GOEPEL SyntaxChecker Version 3.1.2                                              *
--- *********************************************************************************** 
- entity STM32U3B5_3C5_UFBGA132 is					
+-- ***********************************************************************************  
+ entity STM32U3B5_3C5_LQFP144 is					
  -- This section identifies the default device package selected.
- generic (PHYSICAL_PIN_MAP: string:= "UFBGA132_PACKAGE");
+ generic (PHYSICAL_PIN_MAP: string:= "LQFP144_PACKAGE");
  -- This section declares all the ports in the design.	 
    port ( 
       PE2		: inout bit;
@@ -36,6 +36,11 @@
       PF3		: inout bit;
       PF4		: inout bit;
       PF5		: inout bit;
+      PF6		: inout bit;
+      PF7		: inout bit;
+      PF8		: inout bit;
+      PF9		: inout bit;
+      PF10		: inout bit;
       PH0		: inout bit;
       PH1		: inout bit;
       PC0		: inout bit;
@@ -43,6 +48,7 @@
       PC2		: inout bit;
       PC3		: inout bit;
       VSSA		: linkage bit;
+      VREFM		: linkage bit;
       VREFP		: linkage bit;
       VDDA		: linkage bit;
       PA0		: inout bit;
@@ -75,7 +81,6 @@
       PE14		: inout bit;
       PE15		: inout bit;
       PB10		: inout bit;
-      PB11		: inout bit;
       VCAP		: linkage bit;
       PB12		: inout bit;
       PB13		: inout bit;
@@ -105,7 +110,7 @@
       PA10		: inout bit;
       PA11		: inout bit;
       PA12		: inout bit;
-      VDDUSB	: linkage bit;
+      VDDUSB		: linkage bit;
       PC10		: inout bit;
       PC11		: inout bit;
       PC12		: inout bit;
@@ -122,10 +127,8 @@
       PG11		: inout bit;
       PG12		: inout bit;
       PG13		: inout bit;
-	  PG14		: inout bit;
-      VDDIO2	: linkage bit;
-	  OPAMP1_VINM	: linkage bit;
-	  OPAMP2_VINM	: linkage bit;
+      PG14		: inout bit;
+      VDDIO2	: linkage bit_vector(0 to 1);
       PG15		: inout bit;
       PB5		: inout bit;
       PB6		: inout bit;
@@ -135,8 +138,8 @@
       PB9		: inout bit;
       PE0		: inout bit;
       PE1		: inout bit;
-      VSS	    : linkage bit_vector(0 to 5);
-      VDD		: linkage bit_vector(0 to 5);
+      VSS		: linkage bit_vector(0 to 10);
+      VDD		: linkage bit_vector(0 to 8);
       JTDI		: in    bit;				  
       JTMS		: in    bit;				  
       JTCK		: in    bit;				  
@@ -149,136 +152,139 @@
 --------------------------------------------------------------------------------
     use STD_1149_1_2001.all;
 
-    attribute COMPONENT_CONFORMANCE of STM32U3B5_3C5_UFBGA132: entity is "STD_1149_1_2001";
+    attribute COMPONENT_CONFORMANCE of STM32U3B5_3C5_LQFP144: entity is "STD_1149_1_2001";
 
-    attribute PIN_MAP of STM32U3B5_3C5_UFBGA132 : entity is PHYSICAL_PIN_MAP;
+    attribute PIN_MAP of STM32U3B5_3C5_LQFP144 : entity is PHYSICAL_PIN_MAP;
 
 -- This section specifies the pin map for each port. This information is extracted from the
 -- port-to-pin map file that was read in using the "read_pin_map" command.
 
-    constant UFBGA132_PACKAGE: PIN_MAP_STRING :=   
-      "PE2 : B3  ," & 
-      "PE3 : A2  ," & 
-      "PE4 : B2  ," & 
-      "PE5 : A1  ," & 
-      "PE6 : C2  ," & 
-      "VBAT : B1  ," & 
-      "PC13 : C3  ," & 
-      "PC14 : C1  ," & 
-      "PC15 : D1  ," & 
-      "PF0 : D2  ," & 
-      "PF1 : E2  ," & 
-      "PF2 : E1  ," & 
-      "PF3 : D3  ," & 
-      "PF4 : E3  ," & 
-      "PF5 : F2  ," & 
-      "PH0 : F1  ," & 
-      "PH1 : G1  ," & 
-      "NRST : G2  ," & 
-      "PC0 : H2  ," & 
-      "PC1 : G3  ," & 
-      "PC2 : F3  ," & 
-      "PC3 : F4  ," & 
-      "VSSA : H1  ," & 
-      "VREFP : J1  ," & 
-      "VDDA : K1  ," & 
-      "PA0 : J2  ," & 
-      "OPAMP1_VINM : H3  ," & 
-      "PA1 : G4  ," & 
-      "PA2 : K2  ," & 
-      "PA3 : L1  ," & 
-      "PA4 : L3  ," & 
-      "PA5 : M1  ," & 
-      "PA6 : L2  ," & 
-      "OPAMP2_VINM : M2  ," & 
-      "PA7 : K3  ," & 
-      "PC4 : M3  ," & 
-      "PC5 : J3  ," & 
-      "PB0 : M4  ," & 
-      "PB1 : L4  ," & 
-      "PB2 : K4  ," & 
-      "PF11 : K5  ," & 
-      "PF12 : L5  ," & 
-      "PF13 : M5  ," & 
-      "PF14 : J5  ," & 
-      "PF15 : L6  ," & 
-      "PG0 : M6  ," & 
-      "PG1 : K6  ," & 
-      "PE7 : K7  ," & 
-      "PE8 : J6  ," & 
-      "PE9 : M7  ," & 
-      "PE10 : J7  ," & 
-      "PE11 : L7  ," & 
-      "PE12 : J8  ," & 
-      "PE13 : M8  ," & 
-      "PE14 : K8  ," & 
-      "PE15 : L8  ," & 
-      "PB10 : K9  ," & 
-      "PB11 : L9  ," & 
-      "VCAP : L10  ," & 
-      "PB12 : L11  ," & 
-      "PB13 : K10  ," & 
-      "PB14 : K11  ," & 
-      "PB15 : K12  ," & 
-      "PD8 : L12  ," & 
-      "PD9 : J10  ," & 
-      "PD10 : M12  ," & 
-      "PD11 : J11  ," & 
-      "PD12 : J12  ," & 
-      "PD13 : H11  ," & 
-      "PD14 : H10  ," & 
-      "PD15 : H12  ," & 
-      "PG2 : G10  ," & 
-      "PG3 : G11  ," & 
-      "PG4 : G9  ," & 
-      "PG5 : G12  ," & 
-      "PG6 : F9  ," & 
-      "PG7 : F10  ," & 
-      "PG8 : F12  ," & 
-      "PC6 : F11  ," & 
-      "PC7 : E10  ," & 
-      "PC8 : E12  ," & 
-      "PC9 : E11  ," & 
-      "PA8 : D12  ," & 
-      "PA9 : D10  ," & 
-      "PA10 : D11  ," & 
-      "PA11 : C12  ," & 
-      "PA12 : B12  ," & 
-      "JTMS : C10  ," & 
-      "VDDUSB : A12  ," & 
-      "JTCK : C11  ," & 
-      "JTDI : A11  ," & 
-      "PC10 : B11  ," & 
-      "PC11 : A10  ," & 
-      "PC12 : B10  ," & 
-      "PD0 : C9  ," & 
-      "PD1 : B9  ," & 
-      "PD2 : A9  ," & 
-      "PD3 : C8  ," & 
-      "PD4 : B8  ," & 
-      "PD5 : A8  ," & 
-      "PD6 : A7  ," & 
-      "PD7 : D7  ," & 
-      "PG9 : B7  ," & 
-      "PG10 : C7  ," & 
-      "PG11 : M11  ," & 
-      "PG12 : A6  ," & 
-      "PG13 : M10  ," & 
-      "PG14 : M9  ," & 
-      "VDDIO2 : D8  ," & 
-      "PG15 : B4  ," & 
-      "JTDO : C6  ," & 
-      "JTRST : B6  ," & 
-      "PB5 : D6  ," & 
-      "PB6 : A5  ," & 
-      "PB7 : D5  ," & 
-      "PH3 : B5  ," & 
-      "PB8 : C5  ," & 
-      "PB9 : A4  ," & 
-      "PE0 : C4  ," & 
-      "PE1 : A3  ," & 
-      "VSS : (E4, E9, F6, G7, H4, H9) ," & 
-      "VDD : (D4, D9, F7, G6, J4, J9) ";
+    constant LQFP144_PACKAGE: PIN_MAP_STRING :=   
+      "PE2 : 1  ," & 
+      "PE3 : 2  ," & 
+      "PE4 : 3  ," & 
+      "PE5 : 4  ," & 
+      "PE6 : 5  ," & 
+      "VBAT : 6  ," & 
+      "PC13 : 7  ," & 
+      "PC14 : 8  ," & 
+      "PC15 : 9  ," & 
+      "PF0 : 10  ," & 
+      "PF1 : 11  ," & 
+      "PF2 : 12  ," & 
+      "PF3 : 13  ," & 
+      "PF4 : 14  ," & 
+      "PF5 : 15  ," & 
+      "PF6 : 18  ," & 
+      "PF7 : 19  ," & 
+      "PF8 : 20  ," & 
+      "PF9 : 21  ," & 
+      "PF10 : 22  ," & 
+      "PH0 : 23  ," & 
+      "PH1 : 24  ," & 
+      "NRST : 25  ," & 
+      "PC0 : 26  ," & 
+      "PC1 : 27  ," & 
+      "PC2 : 28  ," & 
+      "PC3 : 29  ," & 
+      "VSSA : 30  ," & 
+      "VREFM : 31  ," & 
+      "VREFP : 32  ," & 
+      "VDDA : 33  ," & 
+      "PA0 : 34  ," & 
+      "PA1 : 35  ," & 
+      "PA2 : 36  ," & 
+      "PA3 : 37  ," & 
+      "PA4 : 40  ," & 
+      "PA5 : 41  ," & 
+      "PA6 : 42  ," & 
+      "PA7 : 43  ," & 
+      "PC4 : 44  ," & 
+      "PC5 : 45  ," & 
+      "PB0 : 46  ," & 
+      "PB1 : 47  ," & 
+      "PB2 : 48  ," & 
+      "PF11 : 49  ," & 
+      "PF12 : 50  ," & 
+      "PF13 : 53  ," & 
+      "PF14 : 54  ," & 
+      "PF15 : 55  ," & 
+      "PG0 : 56  ," & 
+      "PG1 : 57  ," & 
+      "PE7 : 58  ," & 
+      "PE8 : 59  ," & 
+      "PE9 : 60  ," & 
+      "PE10 : 63  ," & 
+      "PE11 : 64  ," & 
+      "PE12 : 65  ," & 
+      "PE13 : 66  ," & 
+      "PE14 : 67  ," & 
+      "PE15 : 68  ," & 
+      "PB10 : 69  ," & 
+      "VCAP : 70  ," & 
+      "PB12 : 73  ," & 
+      "PB13 : 74  ," & 
+      "PB14 : 75  ," & 
+      "PB15 : 76  ," & 
+      "PD8 : 77  ," & 
+      "PD9 : 78  ," & 
+      "PD10 : 79  ," & 
+      "PD11 : 80  ," & 
+      "PD12 : 81  ," & 
+      "PD13 : 82  ," & 
+      "PD14 : 85  ," & 
+      "PD15 : 86  ," & 
+      "PG2 : 87  ," & 
+      "PG3 : 88  ," & 
+      "PG4 : 89  ," & 
+      "PG5 : 90  ," & 
+      "PG6 : 91  ," & 
+      "PG7 : 92  ," & 
+      "PG8 : 93  ," & 
+      "PC6 : 96  ," & 
+      "PC7 : 97  ," & 
+      "PC8 : 98  ," & 
+      "PC9 : 99  ," & 
+      "PA8 : 100  ," & 
+      "PA9 : 101  ," & 
+      "PA10 : 102  ," & 
+      "PA11 : 103  ," & 
+      "PA12 : 104  ," & 
+      "JTMS : 105  ," & 
+      "VDDUSB : 106  ," & 
+      "JTCK : 109  ," & 
+      "JTDI : 110  ," & 
+      "PC10 : 111  ," & 
+      "PC11 : 112  ," & 
+      "PC12 : 113  ," & 
+      "PD0 : 114  ," & 
+      "PD1 : 115  ," & 
+      "PD2 : 116  ," & 
+      "PD3 : 117  ," & 
+      "PD4 : 118  ," & 
+      "PD5 : 119  ," & 
+      "PD6 : 122  ," & 
+      "PD7 : 123  ," & 
+      "PG9 : 124  ," & 
+      "PG10 : 125  ," & 
+      "PG11 : 126  ," & 
+      "PG12 : 127  ," & 
+      "PG13 : 128  ," & 
+      "PG14 : 129  ," & 
+      "VDDIO2 : (95, 131)  ," & 
+      "PG15 : 132  ," & 
+      "JTDO : 133  ," & 
+      "JTRST : 134  ," & 
+      "PB5 : 135  ," & 
+      "PB6 : 136  ," & 
+      "PB7 : 137  ," & 
+      "PH3 : 138  ," & 
+      "PB8 : 139  ," & 
+      "PB9 : 140  ," & 
+      "PE0 : 141  ," & 
+      "PE1 : 142  ," & 
+      "VSS : (16, 38, 51, 61, 71, 83, 94, 107, 120, 130, 143)  ," & 
+      "VDD : (17, 39, 52, 62, 72, 84, 108, 121, 144) ";
 
 
 -- This section specifies the TAP ports. For the TAP TCK port, the parameters in the brackets are:
@@ -296,17 +302,17 @@
 -- compliance to IEEE Std 1149.1
 
    
-   attribute COMPLIANCE_PATTERNS of STM32U3B5_3C5_UFBGA132: entity is 
+   attribute COMPLIANCE_PATTERNS of STM32U3B5_3C5_LQFP144: entity is 
         "(NRST) (0)";
 
    
 -- Specifies the number of bits in the instruction register.
 
-   attribute INSTRUCTION_LENGTH of STM32U3B5_3C5_UFBGA132: entity is 5;
+   attribute INSTRUCTION_LENGTH of STM32U3B5_3C5_LQFP144: entity is 5;
 
 -- Specifies the boundary-scan instructions implemented in the design and their opcodes.
    
-   attribute INSTRUCTION_OPCODE of STM32U3B5_3C5_UFBGA132: entity is 
+   attribute INSTRUCTION_OPCODE of STM32U3B5_3C5_LQFP144: entity is 
      "BYPASS  (11111)," &
      "EXTEST  (00000)," &
      "SAMPLE  (00010)," &
@@ -317,12 +323,12 @@
 -- passes through the Capture-IR state. The standard mandates that the two LSBs must be "01". The 
 -- remaining bits are design specific.
    
-   attribute INSTRUCTION_CAPTURE of STM32U3B5_3C5_UFBGA132: entity is "XXX01";
+   attribute INSTRUCTION_CAPTURE of STM32U3B5_3C5_LQFP144: entity is "XXX01";
 
 -- Specifies the bit pattern that is loaded into the DEVICE_ID register during the IDCODE 
 -- instruction when the TAP controller passes through the Capture-DR state.
    
-   attribute IDCODE_REGISTER of STM32U3B5_3C5_UFBGA132: entity is 
+   attribute IDCODE_REGISTER of STM32U3B5_3C5_LQFP144: entity is 
      "XXXX" &              -- 4-bit version number
     "0110010000101010" &  -- 16-bit part number
      "00000100000" &       -- 11-bit identity of the manufacturer
@@ -331,14 +337,14 @@
  -- This section specifies the test data register placed between TDI and TDO for each implemented 
 -- instruction.
    
-  attribute REGISTER_ACCESS of STM32U3B5_3C5_UFBGA132: entity is 
+  attribute REGISTER_ACCESS of STM32U3B5_3C5_LQFP144: entity is 
        "BYPASS    (BYPASS)," &
        "BOUNDARY  (EXTEST, SAMPLE, PRELOAD)," &
        "DEVICE_ID (IDCODE)";
 
 -- Specifies the length of the boundary scan register.
    
-   attribute BOUNDARY_LENGTH of STM32U3B5_3C5_UFBGA132: entity is 330;
+   attribute BOUNDARY_LENGTH of STM32U3B5_3C5_LQFP144: entity is 330;
  
 -- The following list specifies the characteristics of each cell in the boundary scan register from 
 -- TDI to TDO. The following is a description of the label fields:
@@ -355,7 +361,7 @@
 --                enable for the corresponding port.
 --      rslt    : Resulting state. Shows the state of the driver when it is disabled.
    
-   attribute BOUNDARY_REGISTER of STM32U3B5_3C5_UFBGA132: entity is 
+   attribute BOUNDARY_REGISTER of STM32U3B5_3C5_LQFP144: entity is 
 --     
 --    num	cell	port		function	safe  [ccell  disval  rslt]
 --     
@@ -403,21 +409,21 @@
       "290	(BC_1,	*,		CONTROL,	1)				," &
       "289	(BC_1,	PF5,		OUTPUT3,	X,	290,	1,	Z)	," &
       "288	(BC_4,	PF5,		INPUT,  	X)				," &
-      "287	(BC_1,	*,		internal,	0)				," &
-      "286	(BC_1,	*,		internal,	0)				," &
-      "285	(BC_1,	*,		internal,	0)				," &
-      "284	(BC_1,	*,		internal,	0)				," &
-      "283	(BC_1,	*,		internal,	0)				," &
-      "282	(BC_1,	*,		internal,	0)				," &
-      "281	(BC_1,	*,		internal,	0)				," &
-      "280	(BC_1,	*,		internal,	0)				," &
-      "279	(BC_1,	*,		internal,	0)				," &
-      "278	(BC_1,	*,		internal,	0)				," &
-      "277	(BC_1,	*,		internal,	0)				," &
-      "276	(BC_1,	*,		internal,	0)				," &
-      "275	(BC_1,	*,		internal,	0)				," &
-      "274	(BC_1,	*,		internal,	0)				," &
-      "273	(BC_1,	*,		internal,	0)				," &
+      "287	(BC_1,	*,		CONTROL,	1)				," &
+      "286	(BC_1,	PF6,		OUTPUT3,	X,	287,	1,	Z)	," &
+      "285	(BC_4,	PF6,		INPUT,  	X)				," &
+      "284	(BC_1,	*,		CONTROL,	1)				," &
+      "283	(BC_1,	PF7,		OUTPUT3,	X,	284,	1,	Z)	," &
+      "282	(BC_4,	PF7,		INPUT,  	X)				," &
+      "281	(BC_1,	*,		CONTROL,	1)				," &
+      "280	(BC_1,	PF8,		OUTPUT3,	X,	281,	1,	Z)	," &
+      "279	(BC_4,	PF8,		INPUT,  	X)				," &
+      "278	(BC_1,	*,		CONTROL,	1)				," &
+      "277	(BC_1,	PF9,		OUTPUT3,	X,	278,	1,	Z)	," &
+      "276	(BC_4,	PF9,		INPUT,  	X)				," &
+      "275	(BC_1,	*,		CONTROL,	1)				," &
+      "274	(BC_1,	PF10,		OUTPUT3,	X,	275,	1,	Z)	," &
+      "273	(BC_4,	PF10,		INPUT,  	X)				," &
       "272	(BC_1,	*,		CONTROL,	1)				," &
       "271	(BC_1,	PH0,		OUTPUT3,	X,	272,	1,	Z)	," &
       "270	(BC_4,	PH0,		INPUT,  	X)				," &
@@ -526,9 +532,9 @@
       "167	(BC_1,	*,		CONTROL,	1)				," &
       "166	(BC_1,	PB10,		OUTPUT3,	X,	167,	1,	Z)	," &
       "165	(BC_4,	PB10,		INPUT,  	X)				," &
-      "164	(BC_1,	*,		CONTROL,	1)				," &
-      "163	(BC_1,	PB11,		OUTPUT3,	X,	164,	1,	Z)	," &
-      "162	(BC_4,	PB11,		INPUT,  	X)				," &
+      "164	(BC_1,	*,		internal,	0)				," &
+      "163	(BC_1,	*,		internal,	0)				," &
+      "162	(BC_1,	*,		internal,	0)				," &
       "161	(BC_1,	*,		CONTROL,	1)				," &
       "160	(BC_1,	PB12,		OUTPUT3,	X,	161,	1,	Z)	," &
       "159	(BC_4,	PB12,		INPUT,  	X)				," &
@@ -692,14 +698,14 @@
       "1	(BC_1,	PE1,		OUTPUT3,	X,	2,	1,	Z)	," &
       "0	(BC_4,	PE1,		INPUT,  	X)				 " ;
         									      
-    attribute DESIGN_WARNING of STM32U3B5_3C5_UFBGA132: entity is 				      
+    attribute DESIGN_WARNING of STM32U3B5_3C5_LQFP144: entity is 				      
       "Device configuration can effect boundary scan behavior. " &		      
       "Keep the NRST pin low to ensure default boundary scan operation " &	      
       "as described in this file." ;
 
 					      
-end STM32U3B5_3C5_UFBGA132;
+end STM32U3B5_3C5_LQFP144;
 
 									      
--- ******************* (C) COPYRIGHT 2025 STMicroelectronics *****END OF FILE********
+-- ******************* (C) COPYRIGHT 2026 STMicroelectronics *****END OF FILE********
 

@@ -1,8 +1,8 @@
 -- ****************** (C) COPYRIGHT 2025 STMicroelectronics **************************
 -- * File Name          : CortexM33.bsd                                              *
 -- * Author             : STMicroelectronics www.st.com                              *
--- * Version            : V1.3                                                       *
--- * Date               : 10-January-2025                                            *
+-- * Version            : V1.1                                                       *
+-- * Date               : 24-October-2025                                            *
 -- * Description        : Boundary Scan Description Language (BSDL) file for the     *
 -- *                      CortexM33 Core TAP in STM32xxx Microcontrollers.           *
 -- ***********************************************************************************

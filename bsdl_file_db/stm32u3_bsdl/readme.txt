@@ -2,10 +2,10 @@
 * @file    readme.txt                                                              *
 * @author  MCD Application Team                                                    *
 * @version V2.0                                                                    *
-* @date    12-August-2025                                                          *
+* @date    13-March-2026                                                           *
 * @brief   Boundary Scan Description Language(BSDL) files for the STM32U3 MCUs.    *
 ************************************************************************************
-* COPYRIGHT(c) 2025 STMicroelectronics                                             * 
+* COPYRIGHT(c) 2026 STMicroelectronics                                             * 
 *                                                                                  *
 * Redistribution and use in source and binary forms, with or without modification, *
 * are permitted provided that the following conditions are met:                    *
@@ -35,11 +35,12 @@ How to use BSDL Files :
 =======================
 
 The STM32U3 MCUs integrate two serially connected JTAG TAPs, the boundary scan
-TAP (IR is 5-bit wide) and the CortexMx TAP (IR is 4-bit wide).
+TAP (IR is 5-bit wide) and the CortexM33 TAP (IR is 4-bit wide).
 
 The package contains :
 
-  + A BSDL File for the CortexMx TAP and is common to all STM32U3 devices
+  + A BSDL File for the CortexM33 TAP and is common to all STM32U3 devices
+
   + Boundary scan BSDL Files for each STM32U375_385 devices on different packages :
           
 	  o LQFP48
@@ -77,6 +78,7 @@ The package contains :
 	  o UFBGA132
 	  o WLCSP126
 	  o LQFP100
+          o WLCSP99
 	  o WLCSP72
 	  o LQFP64
 	  o LQFP48
@@ -85,20 +87,23 @@ The package contains :
 
 
 In order to run boundary scan, always provide two BSDL files to your JTAG Boundary scan tool:
-the "CortexMx.bsd" and your selected "STM32xx_device_Package.bsd".  
+the "CortexMx.bsd" and your selected "STM32U3_device_Package.bsd".  
 
 WARNING : Do not combine both BSDL files in a single TAP with 9-bit wide !
 
 For more details on the internal TAPs description refer to the Reference Manual
 of the selected STM32xxxx device , Section : JTAG TAP connection.
 =========================
-* V2.0 - 12-August-2025
+* V2.0 - 13-March-2026
 =========================
  + Added BSDL files for STM32U3B5_3C5 devices.
-
+=========================
+* V1.1 - 05-November-2025
+=========================
+ + Updated BSDL files for STM32U375_385 devices: LQFP64 and LQFP64_SMPS packages (pin 47 added as VSS).
 =========================
 * V1.0 - 10-January-2025
 =========================
  + Created with BSDL files for STM32U375_385 devices.
 
-******************* (C) COPYRIGHT 2025 STMicroelectronics *****END OF FILE
+******************* (C) COPYRIGHT 2026 STMicroelectronics *****END OF FILE
